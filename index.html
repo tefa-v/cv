@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تـــيـــفاا | AI & Automation Engineer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="spinner">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+        <h2 class="neon-text loading-text">بنرتب الدنيا ثواني...</h2>
+    </div>
+
+    <!-- Mouse Interactive Glow Effect -->
+    <div id="mouse-glow"></div>
+
+    <!-- Background Elements -->
+    <div class="bg-elements">
+        <div class="grid-bg"></div>
+        <div class="neon-circle circle-1"></div>
+        <div class="neon-circle circle-2"></div>
+    </div>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <a href="#home" class="logo-mobile">&lt; Tefa /&gt;</a>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <div class="profile-img-container">
+                <img src="logo.png" alt="مصطفى عبدالرحمن تيفا" class="sidebar-img"
+                    onerror="this.src='https://images.unsplash.com/photo-1544256718-3bcf237f3974?auto=format&fit=crop&w=500';">
+            </div>
+            <h2 class="sidebar-name">مصطفى (تيفا)</h2>
+            <div class="social-links">
+                <a href="https://wa.me/201007753783?text=تيڤاا+بيحبك+ع+فكره+😍" target="_blank"><i
+                        class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/pxxss" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="mailto:mustafa.aoof2022@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#home" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#about"><i class="fas fa-user-astronaut"></i> مين هو تيفا؟</a></li>
+                <li><a href="#timeline"><i class="fas fa-road"></i> الحكاية من الصفر</a></li>
+                <li><a href="#skills"><i class="fas fa-code"></i> اللعب ع التقيل (مهاراتي)</a></li>
+                <li><a href="#services"><i class="fas fa-magic"></i> بعمل إيه؟</a></li>
+                <li><a href="#projects"><i class="fas fa-project-diagram"></i> شوية عظمة (المشاريع)</a></li>
+                <li><a href="#testimonials"><i class="fas fa-star"></i> رأي الناس فيا</a></li>
+                <li><a href="#contact"><i class="fas fa-paper-plane"></i> كلمني فوراً</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>&copy; 2026 Tefa. كلو بالحب</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero section">
+            <div class="hero-content">
+                <p class="greeting" data-aos="fade-down">يا هلا بيك في عالمي...</p>
+                <h1 class="name" data-aos="fade-left">أنا <span class="highlight-orange">تــيـــفاا</span></h1>
+                <div class="typewriter" data-aos="fade-right">
+                    <span class="static-text">شغال:</span>
+                    <span class="typed" dir="ltr"></span>
+                </div>
+                <p class="description" data-aos="fade-up">
+                    من الآخر كده بمسك الفكرة بتاعتك أطحنها في دماغي وأطلعلك بنظام يقفل اللعبة. ذكاء اصطناعي؟ أنظمة بترد
+                    وتتكلم وتمشي شغل شركة كامل لوحدها؟ أومال إيه! أنا بكتب كود ينبض بالحياة، مش مجرد حروف بتظهر على
+                    الشاشة.
+                </p>
+                <div class="hero-btns" data-aos="zoom-in">
+                    <a href="#contact" class="btn btn-primary interactive-element">يلا بينا نبدأ شغل <i
+                            class="fas fa-rocket"></i></a>
+                    <a href="assets/CV.pdf" class="btn btn-outline interactive-element" download>حمل الـ CV بتاعي <i
+                            class="fas fa-download"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Overview Section -->
+        <section class="stats-section section" id="stats">
+            <div class="container stats-grid">
+                <div class="stat-box glass-panel" data-tilt data-aos="zoom-in">
+                    <i class="fas fa-laptop-code stat-icon"></i>
+                    <h3 class="counter" data-target="150000">0</h3>
+                    <p>سطر كود اتكتب بعرق الجبين</p>
+                </div>
+                <div class="stat-box glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-project-diagram stat-icon"></i>
+                    <h3 class="counter" data-target="70">0</h3>
+                    <span>+</span>
+                    <p>مشروع ذكي اتقفل صح</p>
+                </div>
+                <div class="stat-box glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-smile-beam stat-icon"></i>
+                    <h3 class="counter" data-target="45">0</h3>
+                    <span>+</span>
+                    <p>عميل مرضي ومبسوط</p>
+                </div>
+                <div class="stat-box glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fas fa-history stat-icon"></i>
+                    <h3 class="counter" data-target="5">0</h3>
+                    <span>+</span>
+                    <p>سنين بهدلة وخبرة في المجال</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">عايز تعرف <span class="neon-text">مين تيفا؟</span></h2>
+                <div class="about-content glass-panel" data-tilt data-aos="flip-up">
+                    <div class="about-text">
+                        <p class="lead">أنا دنيتي كلها كيبورد وأكواد، اسمي <strong>مصطفى عبدالرحمن</strong> ومعروف في
+                            المجال بـ <span class="highlight">تيفا</span>.</p>
+                        <p>شاب عندي 19 سنة، بس الخبرة في البرمجة والتكنولوجيا تتعدى الـ <strong>5 سنين شغل
+                                متواصل</strong>. أنا مش مجرد واحد بيكتب أسطر، أنا صانع أنظمة. بتخصص في مجالات الذكاء
+                            الاصطناعي وبناء البنية التحتية البرمجية المعقدة ببساطة.</p>
+                        <p>عشان أكمل الصورة، دخلت <strong>كلية التربية النوعية بجامعة بنها</strong> في
+                            <strong>2025</strong>، وحالياً في <strong>الفرقة الأولى</strong>. ليه؟ عشان أدمج كل اللعب
+                            والتكنولوجيا الثقيلة دي في التعليم وأخلينا في حتة تانية خالص.</p>
+                        <p>دماغي مابتقفش عن التفكير، وشغفي ملوش حدود. باختصار، لو في مشكلة برمجية مجنناك.. عند تيفا الحل
+                            هتلاقيه مرصوص زي الباشا.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="timeline-section section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">الحكاية <span class="neon-text">من الصفر</span></h2>
+                <div class="timeline">
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-panel" data-tilt>
+                            <span class="time-year">2020</span>
+                            <h3>أول خبطة في الكيبورد</h3>
+                            <p>البداية كانت هنا، شفت البرمجة دي عالم تاني بيتشكل. مسكت اللاب توب وفضلت أهبد وأتعلم مع
+                                نفسي لحد ما فهمت الخوارزميات وركبت أول كود واشتغل.. إحساس ميتوصفش ومن هنا بدأت الرحلة.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-panel" data-tilt>
+                            <span class="time-year">2022</span>
+                            <h3>لما وقعت في غرام Python</h3>
+                            <p>بايثون دي لغة الروقان. دخلت في الذكاء الاصطناعي وعملت بوتات وبرامج بتفهم وبتتفاعل. هنا
+                                حرفياً بدأت أخلي الكود يعمل كل حاجة مكاني.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-panel" data-tilt>
+                            <span class="time-year">2024</span>
+                            <h3>قفلنا اللعبة بـ (الأتمتة - n8n)</h3>
+                            <p>دلوقتي مبقتش أعمل برنامج صغير، بقيت أعمل نظام شركة كامل بيمشي أوتوماتيك من غير تدخل بني
+                                آدم واحد. أتمتة بتريح الدماغ وتوفر مجهود وبتخلي الشركات تروح في حتة تانية.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-dot glow-dot"></div>
+                        <div class="timeline-content glass-panel border-glow" data-tilt>
+                            <span class="time-year">2025</span>
+                            <h3>الجامعة بقى.. جامعة بنها</h3>
+                            <p>سنة 2025 كانت النقلة. دخلت كلية التربية النوعية في بنها (وأنا حالياً في الفرقة الأولى).
+                                الهدف هنا مش شهادة وبس، الهدف إني أدمج اللي اتعلمته في تقنيات الشارع البرمجي مع
+                                الأكاديمية عشان أكوّن نظام ذكي جبار يفيد الكل.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">لعب ع <span class="neon-text">التقيل</span></h2>
+                <div class="skills-grid">
+                    <div class="skill-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="50">
+                        <div class="skill-header"><i class="fab fa-python skill-icon"></i>
+                            <h3>Python</h3>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 99%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="100">
+                        <div class="skill-header"><i class="fas fa-brain skill-icon"></i>
+                            <h3>الذكاء الاصطناعي</h3>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="150">
+                        <div class="skill-header"><i class="fas fa-cogs skill-icon"></i>
+                            <h3>الأتمتة (n8n)</h3>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 98%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="200">
+                        <div class="skill-header"><i class="fas fa-laptop-code skill-icon"></i>
+                            <h3>تطوير الويب</h3>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="250">
+                        <div class="skill-header"><i class="fas fa-robot skill-icon"></i>
+                            <h3>برمجة البوتات</h3>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 98%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="300">
+                        <div class="skill-header"><i class="fas fa-mobile-alt skill-icon"></i>
+                            <h3>تطبيقات Flutter</h3>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="350">
+                        <div class="skill-header"><i class="fas fa-terminal skill-icon"></i>
+                            <h3>هندسة الأوامر (Prompt)</h3>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card glass-panel" data-tilt data-aos="zoom-in" data-aos-delay="400">
+                        <div class="skill-header"><i class="fas fa-server skill-icon"></i>
+                            <h3>بناء وصيانة الأنظمة</h3>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="services section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">ممكن أعملك <span class="neon-text">إيه؟</span></h2>
+                <div class="services-grid">
+                    <div class="service-card glass-panel" data-tilt data-aos="flip-right">
+                        <div class="service-icon"><i class="fas fa-robot"></i></div>
+                        <h3>بوتات تيليجرام تفهمك</h3>
+                        <p>بعملك بوت على تيليجرام مش مجرد بيرد، ده بيفهم العميل، بيحلل مشكلته، وبياخد قرار وينفذه لوحده
+                            وبمنتهى الشياكة.</p>
+                    </div>
+                    <div class="service-card glass-panel" data-tilt data-aos="flip-right" data-aos-delay="100">
+                        <div class="service-icon"><i class="fas fa-sync-alt"></i></div>
+                        <h3>أتمتة بتشيل عنك الشغل</h3>
+                        <p>أنظمة معمارية متكاملة بـ n8n بنظمها بحيث تربط الدفع بالمخازن بالعملاء بالتقارير، كله شغال
+                            أوتوماتيك وإنت قاعد بتشرب قهوتك.</p>
+                    </div>
+                    <div class="service-card glass-panel" data-tilt data-aos="flip-right" data-aos-delay="200">
+                        <div class="service-icon"><i class="fas fa-brain"></i></div>
+                        <h3>حلول الذكاء الاصطناعي</h3>
+                        <p>بخلي الذكاء الاصطناعي شغال عند شركتك.. بيحلل بيانات، بيكتب مقالات، بيعمل تسجيلات صوتية بصوت
+                            طبيعي جداً، وكله مترتب.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="projects section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">شوية <span class="neon-text">عظمة وراثة</span></h2>
+                <div class="projects-grid">
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800"
+                                alt="automation" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>🤖 نظام إمداد الشركة</h3>
+                            <p>سيستم أوتوماتيك بالكامل بينظم العمليات الداخلية بين الموظفين والذكاء الاصطناعي عشان نوفر
+                                مجهود يوم كامل في ساعة واحدة.</p>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800"
+                                alt="medical" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>🏥 المستشفى الذكية</h3>
+                            <p>عملت منصة بتعمل تشخيص أولي وبترد على المرضى بطريقة طبية دقيقة اعتماداً على النماذج
+                                العصبية للـ NLP.</p>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800"
+                                alt="dashboard" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>📊 لوحة تحكم الإدارة</h3>
+                            <p>واجهة فخمة جداً متبرمجة بتكنولوجي حديثة لعرض تحليلات المبيعات والإحصائيات الخاصة بالشركة
+                                بمنتهى الروقان.</p>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800"
+                                alt="bot" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>💬 بوت خدمة العملاء العملاق</h3>
+                            <p>بوت تيليجرام مبيقفش. بيرد على استفسارات صعبة وبيحجز مواعيد للعملاء كأنه موظف شاطر قاعد 24
+                                ساعة.</p>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800"
+                                alt="fitness" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>🏋️ تطبيق لياقة شغال בـ AI</h3>
+                            <p>أبلكيشن Flutter ذكي بيفهم حركتك وجسمك وبيطلعلك جدول تمارين دقيق جداً حسب سعراتك ونشاطك.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800"
+                                alt="elearning" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>📚 منصة التعليم المستقبلية</h3>
+                            <p>منصة للجامعات تتيح عمل امتحانات بتنعقد وتتصحح لوحدها عن طريق تقنيات الذكاء الاصطناعي
+                                وتوفر وقت الدكاترة.</p>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800"
+                                alt="genai" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>✍️ مُولد المحتوى التسويقي</h3>
+                            <p>أداة ضخمة مبنية على هندسة الأوامر بتخلق محتوى بيعي من الهوا، بتخلي شركات الإعلانات تقفل
+                                شغل أسبوع في دقايق.</p>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800"
+                                alt="security" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>🔐 نظام الحماية بالكاميرات</h3>
+                            <p>نظام برمجته علشان يحلل وشوش الناس وأي حركة غريبة قدام الكاميرا يبعت تنبيه مباشرة
+                                للموبايل.</p>
+                        </div>
+                    </div>
+                    <div class="project-card glass-panel" data-tilt data-aos="fade-up">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800"
+                                alt="app" class="project-img">
+                        </div>
+                        <div class="project-content">
+                            <h3>📱 أبلكيشن لـ iOS & Android</h3>
+                            <p>شغل واجهات مستخدم احترافية بالـ Flutter لأبلكيشن تنظيم مهام ويوميات بأداء سريع جداً وخالي
+                                من المشاكل.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="testimonials section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">الناس <span class="neon-text">بتقول إيه بقى؟</span></h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card glass-panel" data-tilt data-aos="fade-up">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"الواد تيفا ده برنس! فهم اللي في دماغي من مكالمة واحدة وطلعلي سيستم أحسن ما كنت متخيل، ده
+                            بيعمل سحر مش بيكتب كود."</p>
+                        <h4>أ. محمد علي</h4>
+                        <span>صاحب شركة برمجيات</span>
+                    </div>
+                    <div class="testimonial-card glass-panel" data-tilt data-aos="fade-up">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"دماغه توزن بلد، سلملي مشروع الأتمتة في وقت قياسي وخدمني في حاجات مطلبتهاش منه أصلاً عشان
+                            يظبط الشغل."</p>
+                        <h4>د. سميرة عادل</h4>
+                        <span>مؤسسة منصة طبية</span>
+                    </div>
+                    <div class="testimonial-card glass-panel" data-tilt data-aos="fade-up">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"عقلية هندسية مرعبة، حقيقي الشغل بتاع n8n اللي عمله وفر علينا فلوس ومجهود فريق كامل كان شغال
+                            عندنا."</p>
+                        <h4>خالد المنسي</h4>
+                        <span>مدير متجر إلكتروني كبير</span>
+                    </div>
+                    <div class="testimonial-card glass-panel" data-tilt data-aos="fade-up">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"أنا اشتغلت مع ناس كتير، بس الدقة والسرعة اللي عند مصطفى عمري ما شفتها. اللي بيطلبه بيتنفذ
+                            وأحسن كمان."</p>
+                        <h4>م. كريم الشرقاوي</h4>
+                        <span>مدير قسم IT</span>
+                    </div>
+                    <div class="testimonial-card glass-panel" data-tilt data-aos="fade-up">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"تيفا حللي عقدة البوتات اللي عندي كلها، وعملي بوت بيفهم الزباين وبيحجز لوحده، شغل عالي أوي."
+                        </p>
+                        <h4>سالم محمود</h4>
+                        <span>مؤسس شركة سياحة</span>
+                    </div>
+                    <div class="testimonial-card glass-panel" data-tilt data-aos="fade-up">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"ولد موهوب وعبقري بجد، الذكاء الاصطناعي معاه لعبة، والمستقبل بتاعه هيبقى رهيب إن شاء الله،
+                            كفاية أخلاقه وشغله الكويس."</p>
+                        <h4>أ. هدى مجدي</h4>
+                        <span>مديرة تسويق رقمي</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section">
+            <div class="container">
+                <h2 class="section-title" data-aos="zoom-in">عجبك الدماغ دي؟ <span class="neon-text">يلا نشتغل</span>
+                </h2>
+                <div class="contact-cards" data-aos="fade-up">
+                    <a href="https://wa.me/201007753783?text=تيڤاا+بيحبك+ع+فكره+😍" target="_blank"
+                        class="contact-link whatsapp interactive-element" data-tilt>
+                        <i class="fab fa-whatsapp"></i>
+                        <span>ابعتلي ع الواتساب في الإنجاز</span>
+                    </a>
+                    <a href="https://t.me/pxxss" target="_blank" class="contact-link telegram interactive-element"
+                        data-tilt>
+                        <i class="fab fa-telegram-plane"></i>
+                        <span>كلمني تيليجرام فوراً</span>
+                    </a>
+                    <a href="mailto:mustafa.aoof2022@gmail.com" class="contact-link email interactive-element"
+                        data-tilt>
+                        <i class="fas fa-envelope-open-text"></i>
+                        <span>أو ابعتلي إيميل فيه تفاصيل مشروعك</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back to Top Button -->
+        <a href="#" id="back-to-top" class="interactive-element"><i class="fas fa-arrow-up"></i></a>
+    </main>
+
+    <!-- Scripts -->
+    <!-- Vanilla Tilt for 3D interactions -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <!-- Typed JS -->
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <!-- AOS Animate -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
