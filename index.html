@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تــيــفا | ENG</title>
+    <meta name="description"
+        content="البورتفوليو الشخصي لتيفا - مصطفى عبدالرحمن صلاح، مبرمج ومهندس ذكاء اصطناعي ومطور أنظمة.">
+    <meta name="author" content="tefa">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e00;
+            --primary-light: #ff853a;
+            --primary-dark: #cc4c00;
+            --bg-main: #050507;
+            --bg-glass: rgba(15, 15, 20, 0.4);
+            --bg-glass-hover: rgba(30, 30, 35, 0.5);
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0ab;
+            --border-glass: rgba(255, 255, 255, 0.05);
+            --border-glow: rgba(255, 94, 0, 0.2);
+            --font-main: 'Cairo', sans-serif;
+            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body.light-mode {
+            --primary: #e65100;
+            --primary-light: #ff7631;
+            --primary-dark: #ad3d00;
+            --bg-main: #f4f6f9;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-glass-hover: rgba(255, 255, 255, 0.95);
+            --text-main: #0b0f19;
+            --text-muted: #4b5563;
+            --border-glass: rgba(0, 0, 0, 0.08);
+            --border-glow: rgba(230, 81, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.5s, color 0.5s;
+            width: 100vw;
+        }
+
+        a,
+        button {
+            text-decoration: none;
+            color: inherit;
+            outline: none;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-glass);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--primary-light));
+            z-index: 10000;
+            box-shadow: 0 0 10px var(--primary);
+            transition: width 0.1s;
+        }
+
+        .glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            will-change: transform;
+            transition: transform 0.1s, background 0.4s, box-shadow 0.4s;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), transparent, var(--primary-light));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: 0.4s;
+            z-index: -1;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--card-px, 50%) var(--card-py, 50%), rgba(255, 255, 255, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: inherit;
+        }
+
+        body.light-mode .glass-card::after {
+            background: radial-gradient(circle at var(--card-px, 50%) var(--card-py, 50%), rgba(0, 0, 0, 0.03) 0%, transparent 60%);
+        }
+
+        img {
+            border-radius: 5px;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .glass-card:hover {
+                background: var(--bg-glass-hover);
+                box-shadow: 0 15px 40px -10px var(--border-glow);
+            }
+
+            .glass-card:hover::before,
+            .glass-card:hover::after {
+                opacity: 1;
+            }
+        }
+
+        .glass-card.leave-transition {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), background 0.4s, box-shadow 0.4s !important;
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) !important;
+        }
+
+        #mouse-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 94, 0, 0.04) 0%, transparent 50%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -3;
+            transform: translate(-50%, -50%);
+            transition: top 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        body.light-mode #mouse-glow {
+            background: radial-gradient(circle, rgba(230, 81, 0, 0.05) 0%, transparent 50%);
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-main);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .loader-boxes {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            animation: jump 1.2s infinite ease-in-out;
+            border-radius: 4px;
+        }
+
+        .box:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .box:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .box:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes jump {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.5;
+                box-shadow: 0 0 0 transparent;
+            }
+
+            50% {
+                transform: translateY(-20px);
+                opacity: 1;
+                box-shadow: 0 10px 15px rgba(255, 94, 0, 0.5);
+            }
+        }
+
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        #matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+            opacity: 0.02;
+            font-family: monospace;
+            color: var(--primary);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 25px;
+            z-index: 1000;
+            transition: var(--transition);
+            border-radius: 20px;
+            gap: 20px;
+        }
+
+        header.scrolled {
+            top: 10px;
+            width: 96%;
+            background: var(--bg-glass-hover);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(25px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            white-space: nowrap;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 15px var(--border-glow);
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @media (hover: hover) {
+            .logo:hover .logo-img {
+                transform: rotate(360deg) scale(1.1);
+            }
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, var(--text-main), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text-main);
+        }
+
+        nav a:hover::before,
+        nav a.active::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        #theme-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--border-glass);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+        }
+
+        @media (hover: hover) {
+            #theme-toggle:hover {
+                background: var(--primary);
+                box-shadow: 0 0 15px var(--border-glow);
+                color: white;
+                transform: rotate(15deg) scale(1.1);
+            }
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: var(--text-main);
+            background: none;
+            transition: 0.3s;
+        }
+
+        .btn-wrapper {
+            display: inline-block;
+            perspective: 1000px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 35px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.1s, box-shadow 0.3s, background 0.3s;
+            text-align: center;
+        }
+
+        .btn.magnetic-leave {
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s, background 0.3s !important;
+            transform: translate(0, 0) !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary), var(--primary-light));
+            background-size: 200% auto;
+            color: #fff !important;
+            box-shadow: 0 8px 25px rgba(255, 94, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95) !important;
+        }
+
+        @media (hover: hover) {
+            .btn-primary:hover {
+                background-position: right center;
+                box-shadow: 0 12px 30px rgba(255, 94, 0, 0.4);
+            }
+        }
+
+        .btn-outline {
+            background: rgba(255, 94, 0, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--primary);
+            backdrop-filter: blur(5px);
+        }
+
+        @media (hover: hover) {
+            .btn-outline:hover {
+                background: var(--primary);
+                color: #fff;
+                box-shadow: 0 8px 25px rgba(255, 94, 0, 0.3);
+            }
+        }
+
+        section {
+            padding: 120px 5% 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.3;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        #home {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1.2;
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .greeting {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: rgba(255, 94, 0, 0.1);
+            padding: 6px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 94, 0, 0.2);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .typing-wrapper {
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 30px;
+            height: 40px;
+        }
+
+        .typing-wrapper span {
+            color: transparent;
+            background: linear-gradient(90deg, var(--text-main), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-left: 4px solid var(--primary);
+            padding-left: 8px;
+            animation: blinker 0.9s infinite;
+        }
+
+        @keyframes blinker {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-img-box {
+            width: 380px;
+            height: 380px;
+            border-radius: 35%;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid var(--bg-glass);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1), 0 0 25px var(--border-glow);
+            animation: morphFloat 8s ease-in-out infinite;
+            background: var(--bg-glass);
+        }
+
+        .hero-img-box::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            box-shadow: 0 0 20px 5px var(--primary);
+            z-index: 10;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @media (hover: hover) {
+            .hero-img-box:hover::before {
+                animation: scan-down 2s linear infinite;
+            }
+        }
+
+        @keyframes scan-down {
+            0% {
+                top: -10%;
+            }
+
+            100% {
+                top: 110%;
+            }
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(105%);
+        }
+
+        @keyframes morphFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                border-radius: 35% 40% 30% 45%;
+            }
+
+            50% {
+                transform: translateY(-15px) scale(1.02);
+                border-radius: 40% 30% 45% 40%;
+            }
+        }
+
+        #about {
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .about-info p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .metric-card {
+            background: var(--border-glass);
+            border: 1px solid var(--border-glass);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        @media (hover: hover) {
+            .metric-card:hover {
+                background: rgba(255, 94, 0, 0.05);
+                border-color: rgba(255, 94, 0, 0.2);
+                transform: translateY(-5px);
+            }
+        }
+
+        .metric-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .skill-item h4 {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: var(--border-glass);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary-light), var(--primary));
+            background-size: 200% 100%;
+            border-radius: 20px;
+            width: 0;
+            transition: width 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 0 8px rgba(255, 94, 0, 0.4);
+            animation: gradientMove 3s linear infinite;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, rgba(255, 94, 0, 0.1), transparent);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .service-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--primary);
+        }
+
+        .services-grid .glass-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .services-grid .glass-card p {
+            font-size: 0.95rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            border-radius: 20px;
+        }
+
+        .project-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .project-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            border-radius: 0;
+        }
+
+        @media (hover: hover) {
+            .project-card:hover .project-img-wrapper img {
+                transform: scale(1.08) rotate(1deg);
+            }
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(230, 81, 0, 0.85);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        @media (hover: hover) {
+            .project-card:hover .project-overlay {
+                opacity: 1;
+            }
+        }
+
+        /* Mobile touch fix for project overlay */
+        @media (max-width: 768px) {
+            .project-overlay {
+                display: none;
+                /* Hide overlay cleanly on mobile, rely on card click if needed */
+            }
+
+            .project-img-wrapper img {
+                border-radius: 0;
+            }
+        }
+
+        .project-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: transparent;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .project-tags span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(255, 94, 0, 0.1);
+            border: 1px solid rgba(255, 94, 0, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: var(--primary);
+        }
+
+        .project-info h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .testimonials-container {
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 40px 20px;
+            border-radius: 25px;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            width: 100%;
+        }
+
+        .testimonial-slide {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 15px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .quote-icon {
+            font-size: 3.5rem;
+            color: var(--border-glow);
+            line-height: 0;
+            margin-bottom: 15px;
+            display: block;
+            font-family: sans-serif;
+        }
+
+        .testi-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .testi-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+        }
+
+        .testi-author-info {
+            text-align: right;
+        }
+
+        .testi-author-info h4 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .testi-author-info span {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .slider-btn {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        @media (hover: hover) {
+            .slider-btn:hover {
+                background: var(--primary);
+                color: #fff;
+                box-shadow: 0 0 15px var(--primary);
+                border-color: var(--primary);
+            }
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .contact-method-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .contact-method-card .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--border-glass);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            transition: 0.4s;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        @media (hover: hover) {
+            .contact-method-card:hover .icon {
+                background: var(--primary);
+                color: #fff;
+                box-shadow: 0 0 15px var(--primary);
+                transform: scale(1.1) rotate(10deg);
+            }
+        }
+
+        .contact-method-card h4 {
+            color: var(--text-main);
+            font-size: 1.05rem;
+            margin-bottom: 3px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            padding: 14px 18px;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        body.light-mode .form-control {
+            background: #fff;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(230, 81, 0, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-glass);
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            display: inline-block;
+            color: var(--text-main);
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px);
+            transition: 0.4s;
+            z-index: 999;
+            box-shadow: 0 8px 15px rgba(230, 81, 0, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        #scrollTopBtn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        @media (hover: hover) {
+            #scrollTopBtn:hover {
+                background: var(--text-main);
+                color: var(--bg-main);
+                transform: translateY(-5px);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal.zoom {
+            transform: scale(0.9);
+        }
+
+        .reveal.zoom.visible {
+            transform: scale(1);
+        }
+
+        .reveal.fade-left {
+            transform: translateX(-40px);
+        }
+
+        .reveal.fade-right {
+            transform: translateX(40px);
+        }
+
+        .reveal.fade-left.visible,
+        .reveal.fade-right.visible {
+            transform: translateX(0);
+        }
+
+        /* شاشات اللابتوب والتابلت */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero-img-box {
+                width: 300px;
+                height: 300px;
+                margin: 0 auto;
+            }
+
+            #home {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 30px;
+                padding-top: 120px;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .metrics-grid {
+                max-width: 600px;
+                margin: 20px auto;
+            }
+
+            .contact-methods {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 15px;
+            }
+
+            .contact-method-card {
+                margin-bottom: 0;
+            }
+        }
+
+        /* 100% Mobile Optimization Perfected */
+        @media (max-width: 768px) {
+            header {
+                width: 95%;
+                padding: 10px 15px;
+                top: 10px;
+                gap: 8px;
+                border-radius: 16px;
+                align-items: center;
+            }
+
+            nav {
+                flex: unset;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-glass-hover);
+                backdrop-filter: blur(25px);
+                border-radius: 16px;
+                padding: 20px;
+                transform: translateY(-10px) scaleY(0);
+                transform-origin: top;
+                opacity: 0;
+                visibility: hidden;
+                transition: 0.4s;
+                border: 1px solid var(--border-glass);
+                margin-top: 8px;
+                z-index: -1;
+            }
+
+            nav.active {
+                transform: translateY(0) scaleY(1);
+                opacity: 1;
+                visibility: visible;
+                z-index: 99;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                margin: 0;
+                padding: 0;
+            }
+
+            nav a {
+                font-size: 1rem;
+                padding: 8px 0;
+                display: block;
+            }
+
+            .logo {
+                gap: 8px;
+            }
+
+            .logo-text {
+                font-size: 1.3rem;
+            }
+
+            .logo-img {
+                width: 35px;
+                height: 35px;
+                border-width: 1.5px;
+            }
+
+            .header-actions {
+                gap: 10px;
+            }
+
+            #theme-toggle {
+                width: 36px;
+                height: 36px;
+            }
+
+            #theme-toggle svg {
+                width: 18px !important;
+                height: 18px !important;
+            }
+
+            .mobile-toggle {
+                display: block;
+                padding: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .mobile-toggle svg {
+                width: 24px !important;
+                height: 24px !important;
+            }
+
+            /* Typography & Spacing Fixes */
+            section {
+                padding: 90px 5% 50px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 10px;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .section-header p {
+                font-size: 0.95rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+                line-height: 1.3;
+            }
+
+            .typing-wrapper {
+                font-size: 1.3rem;
+                margin-bottom: 20px;
+                height: 30px;
+            }
+
+            .hero-desc {
+                font-size: 1rem;
+                margin-bottom: 25px;
+            }
+
+            .hero-img-box {
+                width: 240px;
+                height: 240px;
+                border-width: 3px;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+
+            .glass-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .about-info h3 {
+                font-size: 1.4rem;
+            }
+
+            .about-info p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .metrics-grid {
+                gap: 10px;
+            }
+
+            .metric-card {
+                padding: 12px;
+            }
+
+            .metric-num {
+                font-size: 1.6rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .service-icon {
+                width: 48px;
+                height: 48px;
+                margin-bottom: 12px;
+            }
+
+            .service-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .project-img-wrapper {
+                height: 180px;
+            }
+
+            .project-info {
+                padding: 18px;
+            }
+
+            .project-info h3 {
+                font-size: 1.1rem;
+            }
+
+            .testimonials-container {
+                padding: 30px 15px 25px;
+                border-radius: 16px;
+                margin: 0 auto;
+                width: 100%;
+            }
+
+            .testimonial-slide {
+                padding: 0 10px;
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            .testi-text {
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+                line-height: 1.6;
+            }
+
+            .quote-icon {
+                font-size: 2rem;
+                margin-bottom: 8px;
+            }
+
+            .testi-avatar {
+                width: 40px;
+                height: 40px;
+            }
+
+            .testi-author-info h4 {
+                font-size: 0.9rem;
+            }
+
+            .testi-author-info span {
+                font-size: 0.75rem;
+            }
+
+            .slider-controls {
+                margin-top: 15px;
+            }
+
+            .slider-btn {
+                width: 38px;
+                height: 38px;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .contact-method-card {
+                padding: 15px;
+                margin-bottom: 0px;
+            }
+
+            .contact-method-card .icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .contact-method-card h4 {
+                font-size: 1rem;
+            }
+
+            .contact-form {
+                gap: 12px;
+            }
+
+            .form-control {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+
+            textarea.form-control {
+                min-height: 120px;
+            }
+
+            #scrollTopBtn {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+
+            #scrollTopBtn svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+
+        @media (max-width: 400px) {
+            header {
+                padding: 8px 12px;
+            }
+
+            .logo-text {
+                font-size: 1.1rem;
+            }
+
+            .logo-img {
+                width: 30px;
+                height: 30px;
+            }
+
+            .header-actions {
+                gap: 6px;
+            }
+
+            #theme-toggle {
+                width: 32px;
+                height: 32px;
+            }
+
+            #theme-toggle svg {
+                width: 16px !important;
+                height: 16px !important;
+            }
+
+            .hero-title {
+                font-size: 1.95rem;
+            }
+
+            .typing-wrapper {
+                font-size: 1.15rem;
+            }
+
+            .hero-img-box {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+    <div id="loader">
+        <div class="loader-boxes">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+        <h2 style="color: #fff; font-weight: 900; letter-spacing: 3px;">تــــيـــفاا بيحـــبك<span
+                style="color:var(--primary)">.</span>
+        </h2>
+    </div>
+    <div id="mouse-glow"></div>
+    <canvas id="canvas-bg"></canvas>
+
+    <header class="glass" id="header">
+        <a href="#home" class="logo hover-target">
+            <img src="logo.png" onerror="this.src='tefa.jpg'; this.onerror=null;" alt="Tefaa Logo" class="logo-img">
+            <div class="logo-text">تــيــ<span>فا</span></div>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#home" class="active hover-target">الرئيسية</a></li>
+                <li><a href="#about" class="hover-target">عني</a></li>
+                <li><a href="#services" class="hover-target">الخدمات</a></li>
+                <li><a href="#projects" class="hover-target">الأعمال</a></li>
+                <li><a href="#testimonials" class="hover-target">الآراء</a></li>
+                <li><a href="#contact" class="hover-target">تواصل</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <button id="theme-toggle" class="btn-magnetic hover-target" aria-label="تبديل الوضع">
+
+                <svg id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+
+                <svg id="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; display: none;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+            <button class="mobile-toggle hover-target" aria-label="القائمة">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="width: 28px; height: 28px;">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="hero-content reveal fade-left">
+            <span class="greeting">مرحباً، أنا مصطفى عبدالرحمن - تـــيــفاا</span>
+            <h1 class="hero-title">مبرمج <span>أتمتة</span><br>ومهندس AI</h1>
+            <div class="typing-wrapper">أعمل كـ <span id="typewriter"></span></div>
+            <p class="hero-desc">أحول الأفكار المعقدة إلى أنظمة ذكية. من أتمتة العمليات لحلول الذكاء الاصطناعي وبناء
+                البوتات المتقدمة، لغتي الأساسية هي Python ولا حدود للابتكار.</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn btn-primary btn-magnetic hover-target">شاهد أعمالي المميزة</a>
+                <a href="#contact" class="btn btn-outline btn-magnetic hover-target">تواصل معي الآن</a>
+            </div>
+        </div>
+        <div class="hero-image reveal fade-right">
+            <div class="hero-img-box interactive-tilt hover-target"
+                title="انقر لترى تأثير السطوع والتفجر السحري للخلفية">
+                <img src="logo.png" onerror="this.src='tefa.jpg'; this.onerror=null;" alt="تيفا مبرمج">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div id="matrix-bg"></div>
+        <div class="section-header reveal">
+            <h2 class="section-title">نبذة <span>عني</span></h2>
+            <p style="color: var(--text-muted);">عقلية مهندس.. وشغف لا يتوقف - خبرة تقودها الأرقام</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-info glass-card interactive-tilt reveal fade-left hover-target">
+                <h3>تـيـفـاا (مصطفى عبدالرحمن)</h3>
+                <p>عندي 19 سنة، أدرس في كلية التربية النوعية – جامعة بنها – قسم تكنولوجيا التعليم. بدأت تعلم البرمجة
+                    بشغف منذ الصغر واكتسبت أكثر من 5 سنوات من الخبرة الفعلية المطورة.</p>
+                <p>أتقن أكثر من 12 لغة برمجة، لكني أعتبر Python لغتي وأداتي الأقوى. أستطيع دمج الذكاء الاصطناعي مع
+                    الأتمتة لخلق أنظمة تدير نفسها بنفسها بكفاءة وموثوقية.</p>
+                <div class="metrics-grid">
+                    <div class="metric-card"><span class="metric-num">50+</span><span
+                            style="color:var(--text-muted); font-size:0.85rem; font-weight:700;">مشروع ناجح</span></div>
+                    <div class="metric-card"><span class="metric-num">5</span><span
+                            style="color:var(--text-muted); font-size:0.85rem; font-weight:700;">سنوات خبرة</span></div>
+                    <div class="metric-card"><span class="metric-num">12</span><span
+                            style="color:var(--text-muted); font-size:0.85rem; font-weight:700;">لغة برمجة</span></div>
+                    <div class="metric-card"><span class="metric-num">100%</span><span
+                            style="color:var(--text-muted); font-size:0.85rem; font-weight:700;">رضا العملاء</span>
+                    </div>
+                </div>
+            </div>
+            <div class="skills-container reveal fade-right">
+                <div class="skill-item">
+                    <h4><span>Python & AI</span> <span>95%</span></h4>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="95"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h4><span>Automation (n8n)</span> <span>92%</span></h4>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="92"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h4><span>Systems Dev</span> <span>88%</span></h4>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="88"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h4><span>Web Frontend</span> <span>90%</span></h4>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h4><span>Telegram Bots</span> <span>95%</span></h4>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="95"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <h4><span>Flutter Apps</span> <span>80%</span></h4>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="80"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px;">
+            <div class="glass-card interactive-tilt reveal hover-target">
+                <h3
+                    style="font-size: 1.4rem; color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid var(--border-glass); padding-bottom: 10px;">
+                    رحلتي وتخصصي</h3>
+                <p style="color: var(--text-muted); margin-bottom: 15px; line-height: 1.8;">
+                    <strong style="color: var(--text-main);">Python</strong> هي لغتي الأساسية، وبطوّر بيها سكربتات
+                    متقدمة وأفكار غير تقليدية في الأتمتة، الذكاء الاصطناعي، وبناء الأدوات الذكية.
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 15px; line-height: 1.8;">
+                    رحلتي بدأت من التعلم الذاتي عبر يوتيوب، وبعدها طورت نفسي بكورسات مدفوعة مع مهندسين معروفين زي:
+                    <br><strong style="color: var(--text-main);">– أسامة الزيرو</strong>
+                    <br><strong style="color: var(--text-main);">– البراء</strong>
+                    <br>على منصات زي Udemy وغيرها.<br>
+                    وحاصل على شهادة معتمدة من أكاديمية حاسوب في Python وعدة لغات برمجية أخرى.
+                </p>
+                <h4 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 10px; margin-top: 20px;">🎯 تخصصي
+                    وهدفي</h4>
+                <p style="color: var(--text-muted); line-height: 1.8;">
+                    البرمجة بكل فروعها، وبناء حلول تقنية حقيقية باستخدام الذكاء الاصطناعي، وتطوير أنظمة قوية تخدم الواقع
+                    العملي.
+                </p>
+            </div>
+
+            <div class="glass-card interactive-tilt reveal delay-1 hover-target"
+                style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <h3
+                        style="font-size: 1.4rem; color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid var(--border-glass); padding-bottom: 10px;">
+                        💼 مجالات الاحتراف</h3>
+                    <ul style="color: var(--text-muted); line-height: 1.8; list-style: none;">
+                        <li><span style="color: var(--primary);">✅</span> مهندس ذكاء اصطناعي (AI Engineer)</li>
+                        <li><span style="color: var(--primary);">✅</span> مطور أنظمة كاملة (Full Systems Developer)</li>
+                        <li><span style="color: var(--primary);">✅</span> مطور Flutter لتطبيقات الموبايل</li>
+                        <li><span style="color: var(--primary);">✅</span> مطور مواقع وتطبيقات ويب بتصميمات عصرية</li>
+                        <li><span style="color: var(--primary);">✅</span> مطور بوتات تيليجرام احترافية</li>
+                        <li><span style="color: var(--primary);">✅</span> مهندس أتمتة باستخدام منصات زي n8n</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 10px; margin-top: 10px;">🔥
+                        قدرات عالية على:</h4>
+                    <ul style="color: var(--text-muted); line-height: 1.8; list-style: none;">
+                        <li>– توجيه النماذج الذكية (Prompt Engineering)</li>
+                        <li>– تدريب وتخصيص AI حسب كل مجال</li>
+                        <li>– بناء حلول ذكية مخصصة</li>
+                        <li>– تحويل أي فكرة لنظام حقيقي شغال</li>
+                        <li>– إنشاء سيستمات كاملة من الصفر</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card interactive-tilt reveal delay-2 hover-target"
+                style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <h3
+                        style="font-size: 1.4rem; color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid var(--border-glass); padding-bottom: 10px;">
+                        ⭐️ مميزاتي</h3>
+                    <ul
+                        style="color: var(--text-muted); line-height: 1.8; display: grid; grid-template-columns: 1fr; gap: 4px; list-style: none;">
+                        <li>✔️ سريع التعلم</li>
+                        <li>✔️ بحب التحديات والمشاريع المعقدة</li>
+                        <li>✔️ بحول أي فكرة لمنتج شغال</li>
+                        <li>✔️ تفكير منطقي وتحليلي قوي</li>
+                        <li>✔️ كود نظيف ومنظم</li>
+                        <li>✔️ عقلية مهندس مش مجرد مبرمج</li>
+                        <li>✔️ بعرف أشتغل فردي أو ضمن فريق</li>
+                        <li>✔️ شغوف بالابتكار وصناعة الحلول</li>
+                        <li>✔️ دايمًا بتطور من نفسي</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 10px; margin-top: 10px;">🛠️
+                        بعرف أبني:</h4>
+                    <ul
+                        style="color: var(--text-muted); line-height: 1.8; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; list-style: none;">
+                        <li>🚀 أنظمة إدارة كاملة</li>
+                        <li>🚀 تطبيقات موبايل</li>
+                        <li>🚀 مواقع ويب حديثة</li>
+                        <li>🚀 بوتات ذكية</li>
+                        <li>🚀 أدوات أوتوماتيك</li>
+                        <li>🚀 مشاريع AI مخصصة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-header reveal">
+            <h2 class="section-title">مجالات <span>الإبداع</span></h2>
+            <p style="color: var(--text-muted);">أقدم خدمات برمجية بدرجة "هندسة إبداعية"</p>
+        </div>
+        <div class="services-grid">
+            <div class="glass-card interactive-tilt reveal zoom hover-target">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"
+                            fill="currentColor" />
+                    </svg></div>
+                <h3>تطوير أنظمة متكاملة</h3>
+                <p>بناء بوابات إلكترونية وأنظمة إدارة مؤسسية من الصفر، مترابطة القواعد وتعمل بمرونة تامة.</p>
+            </div>
+            <div class="glass-card interactive-tilt reveal zoom delay-1 hover-target">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M19.8 10.7L4.2 5l-.7 1.9L17.6 12H5c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-5.5c0-.8-.5-1.6-1.2-1.8z"
+                            fill="currentColor" />
+                    </svg></div>
+                <h3>الأتمتة الاحترافية</h3>
+                <p>ربط السيرفرات والتطبيقات والشبكات ببعضها لأتمتة أعمالك اليومية، لتعمل الشركات ذاتياً بالكامل.</p>
+            </div>
+            <div class="glass-card interactive-tilt reveal zoom delay-2 hover-target">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44A.99.99 0 0 1 12 22a.99.99 0 0 1-.57-.18l-7.9-4.44A.99.99 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.32-.18.82-.18 1.14 0l7.9 4.44c.32.17.53.5.53.88v9z"
+                            fill="currentColor" />
+                    </svg></div>
+                <h3>حلول الذكاء الاصطناعي</h3>
+                <p>هندسة الأوامر وبناء ذكاء اصطناعي مخصص لتحليل بياناتك أو أتمتة الردود المعقدة.</p>
+            </div>
+            <div class="glass-card interactive-tilt reveal zoom delay-3 hover-target">
+                <div class="service-icon"><svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M20 9V7c0-1.1-.9-2-2-2h-3c0-1.66-1.34-3-3-3S9 3.34 9 5H6c-1.1 0-2 .9-2 2v2c-1.66 0-3 1.34-3 3v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4c1.66 0 3-1.34 3-3z"
+                            fill="currentColor" />
+                    </svg></div>
+                <h3>بوتات تيليجرام ضخمة</h3>
+                <p>بوتات إدارة، بيع، اشتراكات، وتحميل مربوطة بـ APIs وقواعد بيانات مع لوحات تحكم متقدمة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header reveal">
+            <h2 class="section-title">مستودع <span>الأعمال</span></h2>
+            <p style="color: var(--text-muted);">أمثلة على إمكانياتي المتقدمة</p>
+        </div>
+        <div class="projects-grid">
+            <div class="glass-card project-card reveal interactive-tilt hover-target">
+                <div class="project-img-wrapper"><img
+                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="نظام إدارة">
+                    <div class="project-overlay"><button class="btn btn-primary btn-magnetic">معاينة النظام</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span>Python</span><span>AI</span><span>Web UI</span></div>
+                    <h3>نظام إدارة مؤسسات ذكي بالكامل</h3>
+                    <p>نظام (ERP) داخلي يدير الموظفين، الحسابات، ويتنبأ بالمبيعات باستخدام خوارزميات AI.</p>
+                </div>
+            </div>
+            <div class="glass-card project-card reveal delay-1 interactive-tilt hover-target">
+                <div class="project-img-wrapper"><img
+                        src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&q=80"
+                        alt="متجر تيليجرام">
+                    <div class="project-overlay"><button class="btn btn-primary btn-magnetic">معاينة النظام</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span>Telegram API</span><span>Database</span></div>
+                    <h3>بوت متجر للخدمات الرقمية</h3>
+                    <p>بوت تيليجرام مبيعات خيالي، يسلم المشتريات تلقائياً مربوط ببوابة دفع ويدير آلاف الطلبات بثبات.</p>
+                </div>
+            </div>
+            <div class="glass-card project-card reveal delay-2 interactive-tilt hover-target">
+                <div class="project-img-wrapper"><img
+                        src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80"
+                        alt="تطبيق موبايل">
+                    <div class="project-overlay"><button class="btn btn-primary btn-magnetic">معاينة النظام</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span>Flutter</span><span>Firebase realtime</span></div>
+                    <h3>تطبيق حجز وصيانة للموبايل</h3>
+                    <p>تطبيق يربط الفنيين بالعملاء مع تتبع حي على الخريطة ومحادثات فورية ودفع إلكتروني.</p>
+                </div>
+            </div>
+            <div class="glass-card project-card reveal interactive-tilt hover-target">
+                <div class="project-img-wrapper"><img
+                        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80" alt="أتمتة شركات">
+                    <div class="project-overlay"><button class="btn btn-primary btn-magnetic">معاينة النظام</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span>n8n</span><span>Webhooks</span><span>APIs</span></div>
+                    <h3>ربط وتدفق أتمتة لشركة عقارية</h3>
+                    <p>أتمتة تنقل بيانات العملاء من إعلانات فيسبوك إلى CRM ثم ترسل رسالة ترحيب عبر واتساب فوراً.</p>
+                </div>
+            </div>
+            <div class="glass-card project-card reveal delay-1 interactive-tilt hover-target">
+                <div class="project-img-wrapper"><img
+                        src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&q=80"
+                        alt="منصة تعليمية">
+                    <div class="project-overlay"><button class="btn btn-primary btn-magnetic">معاينة النظام</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span>Frontend/Backend</span><span>Security</span></div>
+                    <h3>منصة تعليمية مشفرة للفيديوهات</h3>
+                    <p>منصة متكاملة للمدرسين تمنع تحميل الفيديوهات بسبل تشفير قوية مع لوحة تحكم للطلاب.</p>
+                </div>
+            </div>
+            <div class="glass-card project-card reveal delay-2 interactive-tilt hover-target">
+                <div class="project-img-wrapper"><img
+                        src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&q=80" alt="استخراج بيانات">
+                    <div class="project-overlay"><button class="btn btn-primary btn-magnetic">معاينة النظام</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span>Web Scraping</span><span>NLP</span></div>
+                    <h3>نظام سحب وتحليل البيانات من الويب</h3>
+                    <p>سكربت ذكي يسحب بيانات ومناقصات السوق، ويحللها لغوياً ليبرز فرص العمل بـ AI.</p>
+                </div>
+            </div>
+            <div class="glass-card project-card reveal interactive-tilt hover-target">
+                <div class="project-img-wrapper"><img
+                        src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&q=80"
+                        alt="نظام رؤية حاسوبية">
+                    <div class="project-overlay"><button class="btn btn-primary btn-magnetic">معاينة النظام</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span>Computer Vision</span><span>AI Analysis</span></div>
+                    <h3>نظام تحليل طبي بالذكاء الاصطناعي</h3>
+                    <p>برمجية متقدمة تعتمد على الرؤية الحاسوبية (OpenCV & Deep Learning) لتحليل الصور الإشعاعية بدقة
+                        فائقة.</p>
+                </div>
+            </div>
+            <div class="glass-card project-card reveal delay-1 interactive-tilt hover-target">
+                <div class="project-img-wrapper"><img
+                        src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80" alt="منصة حجوزات">
+                    <div class="project-overlay"><button class="btn btn-primary btn-magnetic">معاينة النظام</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-tags"><span>Fullstack Web</span><span>APIs</span></div>
+                    <h3>منصة حجوزات طيران وسياحة</h3>
+                    <p>بوابة إلكترونية ضخمة مرتبطة بـ APIs لشركات الطيران لحجز التذاكر وإدارة الرحلات بلوحة تحكم شاملة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="section-header reveal">
+            <h2 class="section-title">صوت <span>الثقة</span></h2>
+            <p style="color: var(--text-muted);">شهادات حقيقية من عملاء ومؤسسين من مصر والوطن العربي</p>
+        </div>
+        <div class="testimonials-container glass-card interactive-tilt reveal hover-target">
+            <span class="quote-icon">"</span>
+            <div class="testimonial-slider" id="testiSlider">
+                <div class="testimonial-slide">
+                    <p class="testi-text">"طلبنا سيستم إدارة معقد، وكان تيفا قادراً على تغطية كل الثغرات التقنية وقدم
+                        منتج أفضل مما تخيلنا، وبكود نظيف جداً."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Mahmoud&background=random"
+                            class="testi-avatar" alt="Mahmoud">
+                        <div class="testi-author-info">
+                            <h4>م. محمود عبدالرحيم</h4><span>مصر - شريك مؤسس لشركة عقارات</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"تعاملت مع العديد لكن تيفا فريد. برمج لنا بوت لمتجرنا بالرياض يخدم آلاف
+                        العملاء يومياً بدون أي انهيار للسيرفر وتجاوب لحظي."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Khaled&background=random"
+                            class="testi-avatar" alt="Khaled">
+                        <div class="testi-author-info">
+                            <h4>خالد بن عبدالعزيز</h4><span>السعودية - مؤسس متجر إلكتروني</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"المشروع التكنولوجي اللي عملهولنا في دبي كان خرافي. التفاعل وحل المشاكل كان
+                        بيتم في لحظتها، احترافية عالمية وسرعة إنجاز غير متوقعة."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Sara&background=random"
+                            class="testi-avatar" alt="Sara">
+                        <div class="testi-author-info">
+                            <h4>سارة المري</h4><span>الإمارات - مسؤولة قسم التكنولوجيا</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"بنى لنا منصة طبية متكاملة تتوافق مع معايير الأمان العالمية. دقة في كتابة
+                        الكود وفهم عميق للذكاء الاصطناعي."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Ahmed&background=random"
+                            class="testi-avatar" alt="Dr. Ahmed">
+                        <div class="testi-author-info">
+                            <h4>د. أحمد فؤاد</h4><span>مصر - مدير مستوصف طبي</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"عن طريق n8n، استطاع تيفا أتمتة دورة الاستيراد بالكامل في شركتنا، مما وفر
+                        علينا مئات الساعات شهرياً."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Jaber&background=random"
+                            class="testi-avatar" alt="Jaber">
+                        <div class="testi-author-info">
+                            <h4>جابر السعيد</h4><span>الكويت - شركة لوجستيات</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"تطبيق Flutter الذي طوره لتوصيل الطلبات أتاح لنا التوسع في مدينتين بسرعة وثبات
+                        ممتاز."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Maryam&background=random"
+                            class="testi-avatar" alt="Maryam">
+                        <div class="testi-author-info">
+                            <h4>مريم القحطاني</h4><span>السعودية - رائدة أعمال</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"استخدمنا نظام رؤية حاسوبية مطور من قِبله لفرز المنتجات بالمصنع. دقة
+                        الخوارزميات كانت مبهرة حقاً."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Omar&background=random"
+                            class="testi-avatar" alt="Omar">
+                        <div class="testi-author-info">
+                            <h4>عمر الفاروق</h4><span>عمان - مهندس جودة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"بوت التداول الآلي يعمل بنسبة نجاح ممتازة. لم أتوقع أن أجد مبرمجاً يتقن ربط
+                        بايثون بأسواق المال بهذه البراعة."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Ali&background=random"
+                            class="testi-avatar" alt="Ali">
+                        <div class="testi-author-info">
+                            <h4>علي الشمري</h4><span>قطر - مستثمر حر</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"نقل مبيعاتنا لمستوى آخر! قام ببناء سكريبت Scraping سحب لنا بيانات المنافسين
+                        بدقة مرعبة."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Reem&background=random"
+                            class="testi-avatar" alt="Reem">
+                        <div class="testi-author-info">
+                            <h4>ريم الحسن</h4><span>الأردن - مديرة تسويق</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"نظام المحاسبة والـ ERP الذي صممه كان الحل الجذري لمشاكل التكدس المالي لدينا.
+                        واجهة UI/UX تسبق عصرها!"</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Mostafa&background=random"
+                            class="testi-avatar" alt="Mostafa">
+                        <div class="testi-author-info">
+                            <h4>مصطفى كمال</h4><span>مصر - محاسب إداري</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"التزام تام بالمواعيد وتسليم نظام خالي من الـ Bugs. أفضل مبرمج مستقل تعاملت
+                        معه في الخليج بلامنازع."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Waleed&background=random"
+                            class="testi-avatar" alt="Waleed">
+                        <div class="testi-author-info">
+                            <h4>وليد البقمي</h4><span>السعودية - شركة برمجيات</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"دمج شات جي بي تي (ChatGPT) ضمن منصتنا التعليمية كان سحرياً. الطلاب الآن
+                        يتفاعلون مع ذكاء اصطناعي محلي بفضل تيفا."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Hind&background=random"
+                            class="testi-avatar" alt="Hind">
+                        <div class="testi-author-info">
+                            <h4>هند الناصر</h4><span>الإمارات - أكاديمية تدريب</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"فِهم عميق جداً لهيكلة البيانات. قام بسحب ملايين السجلات وترتيبها في داتا بيز
+                        نظيفة في وقت قياسي."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Tarek&background=random"
+                            class="testi-avatar" alt="Tarek">
+                        <div class="testi-author-info">
+                            <h4>طارق جلال</h4><span>البحرين - محلل بيانات</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"بوت تيليجرام ضخم يقوم بالإدارة، الدفع التلقائي، وتوزيع الملفات. تحمل ضغطاً
+                        هائلاً أثناء إطلاق حملتنا التسويقية."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Abdullah&background=random"
+                            class="testi-avatar" alt="Abdullah">
+                        <div class="testi-author-info">
+                            <h4>عبدالله الهاجري</h4><span>الكويت - صانع محتوى</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"نظام تشفير الفيديوهات الذي طوره لموقعنا قضى تماماً على مشكلة التسريبات. مستوى
+                        حماية عالمي."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Nour&background=random"
+                            class="testi-avatar" alt="Nour">
+                        <div class="testi-author-info">
+                            <h4>نور الصباح</h4><span>عمان - منصة تعليمية</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"كود سلس وسريع جداً، تم تصميم الواجهات لتعمل على الجوال وكأنها تطبيق أصلي رغم
+                        أنها مجرد ويب."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Mohammed&background=random"
+                            class="testi-avatar" alt="Mohammed">
+                        <div class="testi-author-info">
+                            <h4>محمد العتيبي</h4><span>السعودية - وكالة دعاية</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"لم أكن أتخيل أن الذكاء الاصطناعي يمكن أن يحل محل 5 موظفين لخدمة العملاء. لكن
+                        تيفا حقق ذلك برمجياً!"</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Laila&background=random"
+                            class="testi-avatar" alt="Laila">
+                        <div class="testi-author-info">
+                            <h4>ليلى عبدالرحمن</h4><span>مصر - شركة سياحية</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"أفكاره البرمجية وفرت لنا تكاليف باهظة. قام بربط أدواتنا عبر Webhooks بذكاء
+                        بدلاً من بناء نظام جديد مكلف."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Hassan&background=random"
+                            class="testi-avatar" alt="Hassan">
+                        <div class="testi-author-info">
+                            <h4>حسان دياب</h4><span>لبنان - صاحب وكالة SEO</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"أسلوب التعامل الراقي والدعم الفني السريع بعد تسليم المشروع يثبت كم هو ناضج
+                        ومهني في سوق العمل التقني."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Fahad&background=random"
+                            class="testi-avatar" alt="Fahad">
+                        <div class="testi-author-info">
+                            <h4>فهد العجمي</h4><span>الكويت - متجر هواتف</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"سيستم حجوزات الفنادق يعمل الآن بالكامل بشكل لحظي وبلا أي تأخير. خبرة تيفا في
+                        الباك-إند تستحق الإشادة."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Rami&background=random"
+                            class="testi-avatar" alt="Rami">
+                        <div class="testi-author-info">
+                            <h4>رامي صبحي</h4><span>مصر - قطاع السياحة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testi-text">"كان لدينا داتا متناثرة في كل مكان، قام ببرمجة لوحة تحكم واحدة تجمع كل شيء
+                        بتقارير لحظية مرئية مبهرة."</p>
+                    <div class="testi-author"><img src="https://ui-avatars.com/api/?name=Noura&background=random"
+                            class="testi-avatar" alt="Noura">
+                        <div class="testi-author-info">
+                            <h4>نورة السليمان</h4><span>السعودية - إدارة موارد بشرية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls"><button class="slider-btn btn-magnetic hover-target" id="prevSlide"
+                    aria-label="السابق"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg></button><button class="slider-btn btn-magnetic hover-target" id="nextSlide"
+                    aria-label="التالي"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg></button></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header reveal">
+            <h2 class="section-title">لنتعاون <span>الآن</span></h2>
+            <p style="color: var(--text-muted);">عبر عن فكرتك، وسأصنع منها نظاماً واقعياً ومذهلاً</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-methods reveal fade-left">
+                <a href="https://wa.me/201007753783?text=تيڤاا+بيحبك+ع+فكره+😍" target="_blank"
+                    class="glass-card interactive-tilt contact-method-card hover-target">
+                    <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z">
+                            </path>
+                        </svg></div>
+                    <div>
+                        <h4>أسرع رد (WhatsApp)</h4><span style="color: var(--text-muted);">متاح للنقاش حول
+                            مشاريعك</span>
+                    </div>
+                </a>
+                <a href="https://t.me/pxxss" target="_blank"
+                    class="glass-card interactive-tilt contact-method-card hover-target">
+                    <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg></div>
+                    <div>
+                        <h4>تيليجرام العوالم الذكية</h4><span style="color: var(--text-muted);">@pxxss</span>
+                    </div>
+                </a>
+                <a href="mailto:mustafa.aoof2022@gmail.com"
+                    class="glass-card interactive-tilt contact-method-card hover-target">
+                    <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg></div>
+                    <div>
+                        <h4>الإيميل الرسمي</h4><span style="color: var(--text-muted);">mustafa.aoof2022@gmail.com</span>
+                    </div>
+                </a>
+            </div>
+            <div class="glass-card interactive-tilt reveal fade-right hover-target">
+                <form class="contact-form"
+                    onsubmit="event.preventDefault(); alert('🚀 تم استلام رسالتك. سأتصل بك بأسرع وقت.'); this.reset();">
+                    <div><input type="text" class="form-control" placeholder="اسمك الكريم / الشركة" required></div>
+                    <div><input type="email" class="form-control" placeholder="البريد الإلكتروني" required></div>
+                    <div><textarea class="form-control" placeholder="تفاصيل النظام المراد تنفيذه..."
+                            required></textarea></div><button type="submit"
+                        class="btn btn-primary btn-magnetic hover-target" style="width: 100%; font-size: 1.2rem;">أرسل
+                        الطلب للبرمجة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo hover-target">تــيــ<span>فا</span></div>
+        <p class="copyright">المستقبل يُبرمج اليوم. &copy; 2026 جميع الحقوق محفوظة - المهندس مصطفى عبدالرحمن</p>
+    </footer>
+    <button id="scrollTopBtn" class="btn-magnetic hover-target" aria-label="الصعود"><svg width="28" height="28"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg></button>
+
+    <script>
+        window.tefaCore = (function () {
+            const tefaAuthor = "TEFA - Mustafa Abdelrahman";
+            let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, currentX = mouseX, currentY = mouseY;
+            let particles = [];
+            const canvas = document.getElementById('canvas-bg');
+            const ctx = canvas.getContext('2d');
+
+            const tefaThemeManager = () => {
+                const btn = document.getElementById('theme-toggle');
+                const moonIcon = document.getElementById('moon-icon');
+                const sunIcon = document.getElementById('sun-icon');
+                if (!btn) return;
+                btn.addEventListener('click', () => {
+                    document.body.classList.toggle('light-mode');
+                    if (document.body.classList.contains('light-mode')) {
+                        moonIcon.style.display = 'none';
+                        sunIcon.style.display = 'block';
+                    } else {
+                        moonIcon.style.display = 'block';
+                        sunIcon.style.display = 'none';
+                    }
+                });
+            };
+
+            const tefaLoaderInit = () => {
+                setTimeout(() => {
+                    const loader = document.getElementById('loader');
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 800);
+                }, 1000);
+            };
+
+            const tefaMouseTracker = () => {
+                const mouseGlow = document.getElementById('mouse-glow');
+                window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+                const render = () => {
+                    currentX += (mouseX - currentX) * 0.15; currentY += (mouseY - currentY) * 0.15;
+                    if (mouseGlow) { mouseGlow.style.left = `${currentX}px`; mouseGlow.style.top = `${currentY}px`; }
+                    requestAnimationFrame(render);
+                };
+                render();
+            };
+
+            const tefaMagneticFX = () => {
+                if (window.innerWidth < 768) return;
+                document.querySelectorAll('.btn-magnetic').forEach(elem => {
+                    elem.addEventListener('mousemove', e => {
+                        const rect = elem.getBoundingClientRect();
+                        const rx = e.clientX - rect.left - rect.width / 2;
+                        const ry = e.clientY - rect.top - rect.height / 2;
+                        elem.classList.remove('magnetic-leave');
+                        elem.style.transform = `translate(${rx * 0.3}px, ${ry * 0.4}px) scale(1.05)`;
+                    });
+                    elem.addEventListener('mouseleave', () => elem.classList.add('magnetic-leave'));
+                });
+            };
+
+            const tefaTiltFX = () => {
+                if (window.innerWidth < 768) return;
+                document.querySelectorAll('.interactive-tilt').forEach(card => {
+                    card.addEventListener('mousemove', e => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                        const centerX = rect.width / 2, centerY = rect.height / 2;
+                        const rx = ((y - centerY) / centerY) * -8, ry = ((x - centerX) / centerX) * 8;
+                        card.style.setProperty('--card-px', `${(x / rect.width) * 100}%`);
+                        card.style.setProperty('--card-py', `${(y / rect.height) * 100}%`);
+                        card.classList.remove('leave-transition');
+                        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02, 1.02, 1.02)`;
+                    });
+                    card.addEventListener('mouseleave', () => card.classList.add('leave-transition'));
+                });
+            };
+
+            const tefaShockwaveEngine = () => {
+                window.addEventListener('click', e => {
+                    for (let i = 0; i < particles.length; i++) {
+                        let dx = particles[i].x - e.clientX, dy = particles[i].y - e.clientY;
+                        let dist = Math.sqrt(dx * dx + dy * dy);
+                        let powerDist = window.innerWidth < 768 ? 200 : 300;
+                        if (dist < powerDist) {
+                            let force = (powerDist - dist) / 10;
+                            particles[i].speedX += (dx / dist) * force;
+                            particles[i].speedY += (dy / dist) * force;
+                        }
+                    }
+                });
+            };
+
+            class TefaParticle {
+                constructor() {
+                    this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5; this.density = (Math.random() * 30) + 1;
+                    this.friction = 0.95; this.speedX = (Math.random() - 0.5) * 1; this.speedY = (Math.random() - 0.5) * 1;
+                }
+                update() {
+                    this.speedX *= this.friction; this.speedY *= this.friction;
+                    this.x += this.speedX + (Math.random() - 0.5) * 0.5; this.y += this.speedY + (Math.random() - 0.5) * 0.5;
+                    if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                    if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+
+                    if (window.innerWidth >= 768) {
+                        let dx = mouseX - this.x, dy = mouseY - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy), maxDist = 200;
+                        if (distance < maxDist) {
+                            let force = (maxDist - distance) / maxDist;
+                            this.x -= (dx / distance) * force * this.density;
+                            this.y -= (dy / distance) * force * this.density;
+
+                            let isLight = document.body.classList.contains('light-mode');
+                            ctx.beginPath();
+                            ctx.strokeStyle = isLight ? `rgba(230, 81, 0, ${0.2 - distance / maxDist})` : `rgba(255, 94, 0, ${0.25 - distance / maxDist})`;
+                            ctx.moveTo(this.x, this.y); ctx.lineTo(mouseX, mouseY); ctx.stroke();
+                        }
+                    }
+                }
+                draw() {
+                    let isLight = document.body.classList.contains('light-mode');
+                    ctx.fillStyle = isLight ? 'rgba(230, 81, 0, 0.25)' : 'rgba(255, 94, 0, 0.2)';
+                    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+                }
+            }
+
+            const tefaCanvasEngine = () => {
+                const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+                window.addEventListener('resize', resize); resize();
+
+                // Much lighter particles on mobile to improve UX and readability
+                let pCount = window.innerWidth < 768 ? (canvas.width * canvas.height) / 30000 : (canvas.width * canvas.height) / 13000;
+                particles = Array.from({ length: pCount }, () => new TefaParticle());
+
+                const animate = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    let isLight = document.body.classList.contains('light-mode');
+
+                    for (let i = 0; i < particles.length; i++) {
+                        particles[i].update(); particles[i].draw();
+                        for (let j = i; j < particles.length; j++) {
+                            let dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+                            let dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist < 100) {
+                                ctx.beginPath();
+                                ctx.strokeStyle = isLight ? `rgba(0, 0, 0, ${0.05 - dist / 2000})` : `rgba(255, 255, 255, ${0.06 - dist / 1600})`;
+                                ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(animate);
+                };
+                animate();
+            };
+
+            const tefaMatrixEngine = () => {
+                if (window.innerWidth < 768) return;
+                const matrixBg = document.getElementById('matrix-bg');
+                if (!matrixBg) return;
+                const snips = ['import tensorflow as tf', 'def train_model(data):', 'await bot.send_message()', 'return system.execute()', 'while True:', 'cv2.CascadeClassifier()'];
+                let content = "";
+                for (let i = 0; i < 30; i++) content += snips[Math.floor(Math.random() * snips.length)] + (i % 4 === 0 ? "<br>" : "    ");
+                matrixBg.innerHTML = content;
+                setInterval(() => {
+                    matrixBg.insertAdjacentText('afterbegin', snips[Math.floor(Math.random() * snips.length)] + " ");
+                    if (matrixBg.textContent.length > 2000) matrixBg.textContent = matrixBg.textContent.substring(0, 1500);
+                }, 300);
+            };
+
+            const tefaTypewriterEngine = () => {
+                const text = document.getElementById('typewriter');
+                if (!text) return;
+                const wrds = ["مهندس AI", "مطور أنظمة", "خبير أتمتة", "مطور بوتات"];
+                let wdx = 0, ldx = 0, del = false;
+                const typ = () => {
+                    const cur = wrds[wdx];
+                    if (del) { text.textContent = cur.substring(0, ldx - 1); ldx--; } else { text.textContent = cur.substring(0, ldx + 1); ldx++; }
+                    let sp = del ? 40 : 120;
+                    if (!del && ldx === cur.length) { sp = 2000; del = true; } else if (del && ldx === 0) { del = false; wdx = (wdx + 1) % wrds.length; sp = 400; }
+                    setTimeout(typ, sp);
+                };
+                setTimeout(typ, 1500);
+            };
+
+            const tefaObserverEngine = () => {
+                const fills = document.querySelectorAll('.skill-bar-fill');
+                const obs = new IntersectionObserver((entries, ob) => {
+                    entries.forEach(en => {
+                        if (en.isIntersecting) {
+                            en.target.classList.add('visible');
+                            if (en.target.closest('#about')) fills.forEach(s => s.style.width = s.dataset.percent + '%');
+                            ob.unobserve(en.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+            };
+
+            const tefaSliderEngine = () => {
+                const sl = document.getElementById('testiSlider'), slds = document.querySelectorAll('.testimonial-slide');
+                if (!sl || slds.length === 0) return;
+                let idx = 0;
+                const run = () => sl.style.transform = `translateX(${idx * 100}%)`;
+                setInterval(() => { idx = (idx + 1) % slds.length; run(); }, 6000);
+                document.getElementById('nextSlide')?.addEventListener('click', () => { idx = (idx + 1) % slds.length; run(); });
+                document.getElementById('prevSlide')?.addEventListener('click', () => { idx = (idx - 1 + slds.length) % slds.length; run(); });
+            };
+
+            const tefaScrollEngine = () => {
+                const hdr = document.getElementById('header'), btn = document.getElementById('scrollTopBtn'), prg = document.getElementById('scroll-progress');
+                window.addEventListener('scroll', () => {
+                    let scrl = document.documentElement.scrollTop, ht = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    if (prg) prg.style.width = (scrl / ht) * 100 + "%";
+                    if (scrl > 80) { hdr?.classList.add('scrolled'); btn?.classList.add('visible'); } else { hdr?.classList.remove('scrolled'); btn?.classList.remove('visible'); }
+                });
+                btn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+                const nav = document.querySelector('nav'), mToggle = document.querySelector('.mobile-toggle');
+                if (mToggle && nav) {
+                    mToggle.addEventListener('click', () => nav.classList.toggle('active'));
+                    document.querySelectorAll('nav a').forEach(l => l.addEventListener('click', () => nav.classList.remove('active')));
+                }
+            };
+
+            const tefaStartup = () => {
+                console.log("Initialized by " + tefaAuthor);
+                tefaThemeManager();
+                window.addEventListener('load', tefaLoaderInit);
+                tefaMouseTracker(); tefaMagneticFX(); tefaTiltFX(); tefaShockwaveEngine();
+                tefaCanvasEngine(); tefaMatrixEngine(); tefaTypewriterEngine(); tefaObserverEngine();
+                tefaSliderEngine(); tefaScrollEngine();
+            };
+
+            return { boot: tefaStartup };
+        })();
+        document.addEventListener('DOMContentLoaded', window.tefaCore.boot);
+    </script>
+</body>
+
+</html>
