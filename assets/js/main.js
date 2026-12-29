@@ -263,9 +263,9 @@ const venomState={burn:0,glow:1,ready:false};
       float fbm(vec2 p){ return noise(p)*.55+noise(p*2.3)*.3+noise(p*5.1)*.15; }
       void main(){
         vec2 u=uv;
-        float n=fbm(u*vec2(9.,12.));
-        float gx=sign(gaze.x)*pow(abs(gaze.x),.65);
-        float gy=sign(gaze.y)*pow(abs(gaze.y),.65);
+        float n=fbm(u*vec2(13.,17.))+fbm(u*vec2(34.,44.))*.22;
+        float gx=gaze.x;
+        float gy=gaze.y;
         vec4 Rc=texture(real,u);
         vec4 rowC=gx<0.?mix(Rc,texture(lookL,u),-gx):mix(Rc,texture(lookR,u),gx);
         vec4 rowU=gx<0.?mix(texture(lookU,u),texture(lookUL,u),-gx)
@@ -273,18 +273,18 @@ const venomState={burn:0,glow:1,ready:false};
         vec4 rowD=gx<0.?mix(texture(lookD,u),texture(lookDL,u),-gx)
                         :mix(texture(lookD,u),texture(lookDR,u),gx);
         vec4 turned=gy<0.?mix(rowC,rowD,-gy):mix(rowC,rowU,gy);
-        float headMask=smoothstep(.52,.74,u.y);
+        float headMask=smoothstep(.46,.60,u.y);
         vec4 R=mix(Rc,turned,headMask);
         vec4 V=texture(venom,u);
         float r=distance((u-vec2(.505,.76))*vec2(1.15,1.),vec2(0.));
-        float a=burn*1.55-r-(n-.5)*.42;
-        float front=1.-smoothstep(-.015,.03,a);
+        float a=burn*1.55-r-(n-.5)*.30;
+        float front=1.-smoothstep(-.008,.018,a);
         float m=texture(trail,u).r;
-        float b=m-.42-(n-.5)*.55;
+        float b=m-.42-(n-.5)*.40;
         float trailM=smoothstep(-.02,.09,b)*step(.999,burn);
         float M=max(front,trailM);
         vec4 c=mix(R,V,M);
-        float edge=exp(-abs(a)*34.)*step(.001,burn)*step(burn,.999)
+        float edge=exp(-abs(a)*52.)*step(.001,burn)*step(burn,.999)
                   +exp(-abs(b)*15.)*smoothstep(.05,.35,m)*step(.999,burn);
         c.rgb+=vec3(.9,.05,.1)*edge*c.a*(.55+.45*glow);
         c.rgb+=vec3(.25,.02,.05)*pow(edge,3.)*c.a;
@@ -352,21 +352,21 @@ const venomState={burn:0,glow:1,ready:false};
       if(lx===null){ lx=x; ly=y; }
       const steps=Math.max(1,Math.ceil(Math.hypot(x-lx,y-ly)/10));
       for(let i=1;i<=steps;i++) dab(lx+(x-lx)*i/steps,ly+(y-ly)*i/steps);
-      lx=x; ly=y; trailLeft=130;
+      lx=x; ly=y; trailLeft=220;
     },{passive:true});
     fig.addEventListener('click',()=>{
       burst(fig,'#e60012');
       if(hasGsap&&!reduced&&venomState.burn>=1){
         gsap.timeline()
-          .to(venomState,{burn:0,duration:.55,ease:'power2.in'})
-          .to(venomState,{burn:1,duration:1.7,ease:'power2.inOut',delay:.45});
+          .to(venomState,{burn:0,duration:1.15,ease:'power2.inOut'})
+          .to(venomState,{burn:1,duration:3.2,ease:'power1.inOut',delay:.7});
       }
     });
     (function loop(now){
       requestAnimationFrame(loop);
       if(!visible) return;
       if(trailLeft>0){
-        mx.fillStyle='rgba(0,0,0,.038)'; mx.fillRect(0,0,MW,MH);
+        mx.fillStyle='rgba(0,0,0,.022)'; mx.fillRect(0,0,MW,MH);
         if(--trailLeft===0){ mx.fillStyle='#000'; mx.fillRect(0,0,MW,MH); }
         gl.activeTexture(gl.TEXTURE2);
         gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mask);
@@ -378,7 +378,10 @@ const venomState={burn:0,glow:1,ready:false};
       gl.uniform1f(U.glow,venomState.glow);
       gl.uniform1f(U.blink,blink);
       gl.uniform1f(U.time,(now-t0)/1000);
-      gaze.x+=(gazeT.x-gaze.x)*.14; gaze.y+=(gazeT.y-gaze.y)*.14;
+      const snap=v=>Math.abs(v)<.32?0:Math.sign(v)*Math.min(1,(Math.abs(v)-.32)/.5);
+      gaze.x+=(snap(gazeT.x)-gaze.x)*.30; gaze.y+=(snap(gazeT.y)-gaze.y)*.30;
+      if(Math.abs(snap(gazeT.x)-gaze.x)<.012) gaze.x=snap(gazeT.x);
+      if(Math.abs(snap(gazeT.y)-gaze.y)<.012) gaze.y=snap(gazeT.y);
       gl.uniform2f(U.gaze,gaze.x,gaze.y);
       gl.drawArrays(gl.TRIANGLES,0,3);
     })(performance.now());
@@ -463,7 +466,7 @@ if(hasGsap && !reduced){
       {y:0,opacity:1,scale:1,duration:.8,stagger:.13,ease:'back.out(1.7)'},'-=.7')
     .fromTo('.hero-bottom',{y:52,opacity:0,filter:'blur(8px)'},
       {y:0,opacity:1,filter:'blur(0px)',duration:.95,ease:'power3.out',clearProps:'filter'},'-=.55')
-    .to(venomState,{burn:1,glow:0,duration:1.9,ease:'power2.inOut'},'+=.25');
+    .to(venomState,{burn:1,glow:0,duration:3.4,ease:'power1.inOut'},'+=.35');
   gsap.to('.float-chip',{y:-11,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.45});
   gsap.to('.stage-ring',{y:-10,duration:3.4,ease:'sine.inOut',yoyo:true,repeat:-1});
   gsap.fromTo('#stagePhoto',{yPercent:0,scale:1,rotate:0},

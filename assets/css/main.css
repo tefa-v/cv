@@ -389,6 +389,7 @@ body.dark .filter-bar button.active{background:#f4f1ea;color:#17181d}
 .giant-line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
 .giant-line>span{display:inline-block;will-change:transform}
 .giant-line.accent>span{color:var(--accent)}
+.latin-name>span{font-family:var(--font-latin);font-weight:700;letter-spacing:.01em;text-transform:uppercase}
 .hero-center .hero-stage{position:absolute;z-index:2;inset:auto 0 0 0;height:100%;min-height:0;pointer-events:none}
 .hero-center .stage-sunken{display:none}
 .hero-center .stage-word{top:34%;font-size:clamp(5rem,13vw,12rem)}
