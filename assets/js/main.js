@@ -431,9 +431,6 @@ $$('.faq').forEach(item=>{
   });
 });
 
-const stickyWa=$('#stickyWa');
-addEventListener('scroll',()=>stickyWa.classList.toggle('show',scrollY>innerHeight*.85),{passive:true});
-
 function finishStats(){
   $$('[data-count]').forEach(el=>el.textContent=el.dataset.count);
   $$('.skill-fill').forEach(el=>el.style.width=el.dataset.percent+'%');
