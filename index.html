@@ -49,53 +49,55 @@
 <main class="panel" id="top">
 
 <!-- ================= HERO ================= -->
-<section class="hero" id="home">
-  <div class="hero-copy">
-    <div class="hero-kicker" data-hero>
-      <span class="chip"><i></i> متاح لمشاريع جديدة</span>
-      <span class="chip">رد سريع على واتساب</span>
-      <span class="chip latin">Benha · Egypt</span>
+<section class="hero hero-center" id="home">
+  <div class="hero-top" data-hero>
+    <span class="chip"><i></i> متاح لمشاريع جديدة</span>
+    <span class="chip hero-hello">أهلًا، أنا <b>تيــفاا</b> — مصطفى عبدالرحمن</span>
+    <span class="chip latin">Benha · Egypt</span>
+  </div>
+
+  <h1 class="hero-giant" aria-label="أنظمة ذكية تشتغل لوحدها">
+    <span class="giant-line"><span>أنظمة ذكية</span></span>
+    <span class="giant-line accent"><span>تشتغل لوحدها</span></span>
+  </h1>
+
+  <div class="hero-stage" id="heroStage">
+    <div class="stage-word" data-depth="12">TEFAA</div>
+    <div class="stage-ring" data-depth="7"></div>
+    <svg class="stage-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.8 4.3 10.2 12 12-7.7 1.8-11.1 5.2-12 12-.9-6.8-4.3-10.2-12-12C7.7 10.2 11.1 6.8 12 0Z"/></svg>
+    <figure class="stage-photo" id="stagePhoto">
+      <img src="assets/img/tefa-cutout.webp" alt="مصطفى عبدالرحمن — تيفاا" width="900" height="1252" fetchpriority="high">
+      <div class="code-mask" id="codeMask" aria-hidden="true">
+        <canvas id="codeRain"></canvas>
+        <span class="mask-eye eye-r"><i></i></span>
+        <span class="mask-eye eye-l"><i></i></span>
+        <span class="mask-mouth"></span>
+      </div>
+    </figure>
+    <div class="float-chip chip-ai" data-depth="24">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+      <span>AI Engineer<small>أنظمة ذكية مخصصة</small></span>
     </div>
-    <p class="hero-desc" data-hero style="margin:0 0 4px;font-weight:700;color:var(--ink)">أهلًا، أنا <span style="color:var(--accent)">تيــفاا</span> — مصطفى عبدالرحمن</p>
-    <h1 class="hero-name hero-landing" data-hero>أنظمة ذكية<br><span class="stretch">تشتغل لوحدها</span></h1>
-    <p class="hero-role" data-hero>مهندس <span class="swap" id="roleSwap">ذكاء اصطناعي</span></p>
-    <p class="hero-desc" data-hero>أبني للشركات وصنّاع المحتوى والجامعات <strong style="color:var(--ink)">بوتات تيليجرام، أنظمة أتمتة، وحلول ذكاء اصطناعي</strong> تبيع وتدير وترد على عملائك وانت نايم — بواجهة عربية حية تخلي منتجك يتشاف ويتلمس. شعاري: <strong style="color:var(--ink)">تيفا لحياة لطيفة</strong>.</p>
-    <div class="hero-actions" data-hero>
+    <div class="float-chip chip-python" data-depth="32">
+      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
+      <span class="latin">Python<small>Automation · Bots · APIs</small></span>
+    </div>
+    <div class="mask-hint" id="maskHint">قناع الكود بيبص عليك… قرّب المؤشر من وشي</div>
+  </div>
+
+  <div class="hero-bottom" data-hero>
+    <p class="hero-desc">أبني <strong>بوتات تيليجرام وأنظمة أتمتة وحلول ذكاء اصطناعي</strong> تبيع وتدير وترد على عملائك وانت نايم.</p>
+    <div class="hero-actions">
       <a class="btn btn-primary magnetic" href="https://wa.me/201007753783?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%AA%D9%8A%D9%81%D8%A7%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%81%D9%83%D8%B1%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener">ابدأ مشروعك دلوقتي
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 5 5 19M9 5h10v10"/></svg></a>
       <a class="btn magnetic" href="#projects">شوف المشاريع اللايف
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 5 5 19M9 5h10v10"/></svg></a>
     </div>
-    <div class="hero-meta" data-hero>
+    <div class="hero-meta">
       <span class="chip"><b class="latin">50+</b>&nbsp;مشروع</span>
       <span class="chip"><b class="latin">5+</b>&nbsp;سنوات خبرة</span>
-      <span class="chip">مشاريع بروابط حقيقية تحت ↓</span>
+      <span class="chip">مهندس <span class="swap" id="roleSwap">ذكاء اصطناعي</span></span>
     </div>
-  </div>
-
-  <div class="hero-stage" id="heroStage">
-    <div class="stage-sunken" id="stageSunken"></div>
-    <div class="stage-word" data-depth="14">TEFAA</div>
-    <div class="stage-ring" data-depth="8"></div>
-    <svg class="stage-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.8 4.3 10.2 12 12-7.7 1.8-11.1 5.2-12 12-.9-6.8-4.3-10.2-12-12C7.7 10.2 11.1 6.8 12 0Z"/></svg>
-    <figure class="stage-photo" id="stagePhoto">
-      <img src="assets/img/tefa-cutout.webp" alt="مصطفى عبدالرحمن — تيفاا" width="780" height="1040" fetchpriority="high">
-    </figure>
-    <div class="float-chip chip-ai" data-depth="26">
-      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/><circle cx="12" cy="12" r="3.2"/></svg></span>
-      <span>AI Engineer<small>أنظمة ذكية مخصصة</small></span>
-    </div>
-    <div class="float-chip chip-python" data-depth="34">
-      <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
-      <span class="latin">Python<small>Automation · Bots · APIs</small></span>
-    </div>
-    <div class="float-chip chip-slogan" data-depth="20">تيفا لحياة لطيفة ✦</div>
-    <div class="stage-modes" role="group" aria-label="أوضاع تفاعل الصورة">
-      <button type="button" data-mode="lens" class="active">عدسة</button>
-      <button type="button" data-mode="ghost">أشباح</button>
-      <button type="button" data-mode="magnet">مغناطيس</button>
-    </div>
-    <div class="scroll-hint" aria-hidden="true"><span class="wheel"><i></i></span> حرّك المؤشر فوقي… وبعدين انزل</div>
   </div>
 </section>
 

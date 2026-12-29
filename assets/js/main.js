@@ -83,7 +83,7 @@ if(finePointer && !reduced){
 }
 
 /* hero stage parallax */
-const stage=$('#heroStage'), photo=$('#stagePhoto'), sunken=$('#stageSunken');
+const stage=$('#heroStage'), photo=$('#stagePhoto'), heroSec=$('#home');
 if(finePointer && !reduced && stage){
   const layers=$$('[data-depth]',stage).map(el=>({el,d:+el.dataset.depth,
     xTo:hasGsap?gsap.quickTo(el,'x',{duration:.7,ease:'power3'}):null,
@@ -91,18 +91,16 @@ if(finePointer && !reduced && stage){
   const photoRotY=hasGsap?gsap.quickTo(photo,'rotationY',{duration:.8,ease:'power3'}):null;
   const photoRotX=hasGsap?gsap.quickTo(photo,'rotationX',{duration:.8,ease:'power3'}):null;
   const photoX=hasGsap?gsap.quickTo(photo,'x',{duration:.9,ease:'power3'}):null;
-  stage.addEventListener('pointermove',e=>{
-    const r=stage.getBoundingClientRect();
+  heroSec.addEventListener('pointermove',e=>{
+    const r=heroSec.getBoundingClientRect();
     const nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5;
-    sunken.style.setProperty('--mx',((nx+.5)*100)+'%');
-    sunken.style.setProperty('--my',((ny+.5)*100)+'%');
     layers.forEach(({el,d,xTo,yTo})=>{
       if(xTo){xTo(nx*d);yTo(ny*d*.7);}
       else el.style.transform=`translate(${nx*d}px,${ny*d*.7}px)`;
     });
     if(photoRotY){photoRotY(nx*10);photoRotX(-ny*7);photoX(nx*-16);}
   });
-  stage.addEventListener('pointerleave',()=>{
+  heroSec.addEventListener('pointerleave',()=>{
     layers.forEach(({el,xTo,yTo})=>{ if(xTo){xTo(0);yTo(0);} else el.style.transform=''; });
     if(photoRotY){photoRotY(0);photoRotX(0);photoX(0);}
   });
@@ -160,57 +158,95 @@ const io=new IntersectionObserver(entries=>{
 $$('main section[id]').forEach(s=>io.observe(s));
 
 
-/* ===== V2: photo super-interactions ===== */
+
+/* ===== V3: one idea — the Code Mask (Venom × Python) =====
+   Masked by default. Its eyes follow your cursor (eye contact).
+   Bring the cursor near the face and the mask dissolves,
+   revealing the real Tefaa. Leave, and the code grows back. */
 (function(){
-  const stage=$('#heroStage'), fig=$('#stagePhoto');
-  if(!stage||!fig) return;
-  stage.dataset.mode='lens';
-  const main=fig.querySelector('img');
-  const mk=(cls)=>{const i=main.cloneNode();i.className='clone '+cls;i.alt='';i.setAttribute('aria-hidden','true');fig.appendChild(i);return i;};
-  mk('ghost-gray'); mk('ghost-red'); mk('lens');
-  const ring=document.createElement('span'); ring.className='lens-ring'; stage.appendChild(ring);
-  $$('.stage-modes button').forEach(btn=>btn.addEventListener('click',()=>{
-    stage.dataset.mode=btn.dataset.mode;
-    $$('.stage-modes button').forEach(b=>b.classList.toggle('active',b===btn));
-    burst(btn,'#e60012');
-  }));
-  if(finePointer && !reduced){
-    stage.addEventListener('pointermove',e=>{
-      const r=stage.getBoundingClientRect(), fr=fig.getBoundingClientRect();
-      const nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5;
-      fig.style.setProperty('--gx',(nx*34)+'px');
-      fig.style.setProperty('--gy',(ny*22)+'px');
-      fig.style.setProperty('--lx',((e.clientX-fr.left)/fr.width*100)+'%');
-      fig.style.setProperty('--ly',((e.clientY-fr.top)/fr.height*100)+'%');
-      ring.style.left=(e.clientX-r.left)+'px';
-      ring.style.top=(e.clientY-r.top)+'px';
-      if(stage.dataset.mode==='magnet'){
-        main.style.transform=`translate(${nx*30}px,${ny*18}px) scale(1.045) rotate(${nx*2.4}deg)`;
-      } else if(stage.dataset.mode==='ghost'){
-        main.style.transform=`translate(${nx*-10}px,${ny*-7}px) scale(1.015)`;
-      } else {
-        main.style.transform=`scale(1.02)`;
-      }
-    },{passive:true});
-    stage.addEventListener('pointerleave',()=>{ main.style.transform=''; });
+  const hero=$('#home'), fig=$('#stagePhoto'), mask=$('#codeMask'), hint=$('#maskHint');
+  if(!hero||!fig||!mask) return;
+  const canvas=$('#codeRain'), ctx=canvas.getContext('2d');
+  const glyphs='def AI {} </> 01 λ π # return import class True False ✦ بنها'.split(' ');
+  let cols=[], raf=null, visible=true;
+  function sizeCanvas(){
+    const r=mask.getBoundingClientRect();
+    canvas.width=Math.max(60,r.width); canvas.height=Math.max(60,r.height);
+    cols=Array.from({length:Math.floor(canvas.width/15)},()=>({y:Math.random()*canvas.height,s:.7+Math.random()*1.7}));
   }
-  stage.addEventListener('click',e=>{
-    if(e.target.closest('.stage-modes')) return;
+  function rain(){
+    if(!visible||reduced){ raf=null; return; }
+    ctx.fillStyle='rgba(7,8,12,.24)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.font='700 12px "Space Grotesk",monospace';
+    cols.forEach((c,i)=>{
+      const g=glyphs[Math.floor(Math.random()*glyphs.length)];
+      ctx.fillStyle=Math.random()>.82?'#ffffff':'rgba(255,36,56,.9)';
+      ctx.fillText(g,i*15,c.y);
+      c.y+=c.s*2.1;
+      if(c.y>canvas.height+20){ c.y=-10; c.s=.7+Math.random()*1.7; }
+    });
+    raf=requestAnimationFrame(rain);
+  }
+  sizeCanvas();
+  if(!reduced) raf=requestAnimationFrame(rain);
+  new IntersectionObserver(en=>{
+    visible=en[0].isIntersecting;
+    if(visible&&!raf&&!reduced){ sizeCanvas(); raf=requestAnimationFrame(rain); }
+  }).observe(hero);
+  addEventListener('resize',sizeCanvas,{passive:true});
+
+  let revealed=false, revealTimer=null;
+  function setReveal(px,py,radius,opacity){
+    mask.style.setProperty('--mx',px+'%');
+    mask.style.setProperty('--my',py+'%');
+    mask.style.setProperty('--reveal',radius+'px');
+    mask.style.opacity=opacity;
+  }
+  function fullReveal(holdMs){
+    revealed=true;
+    mask.style.transition='opacity .7s';
+    mask.style.opacity=0;
+    hint.classList.add('hide');
+    clearTimeout(revealTimer);
+    revealTimer=setTimeout(()=>{
+      revealed=false;
+      mask.style.opacity=1;
+      setReveal(50,50,0,1);
+    },holdMs||2600);
+  }
+  if(finePointer && !reduced){
+    addEventListener('pointermove',e=>{
+      const fr=fig.getBoundingClientRect(), mr=mask.getBoundingClientRect();
+      const faceCx=mr.left+mr.width/2, faceCy=mr.top+mr.height/2;
+      const dx=e.clientX-faceCx, dy=e.clientY-faceCy;
+      const dist=Math.hypot(dx,dy);
+      /* eye contact: pupils track the cursor */
+      const ang=Math.atan2(dy,dx), pull=Math.min(1,dist/420);
+      mask.style.setProperty('--px',(Math.cos(ang)*7*pull)+'px');
+      mask.style.setProperty('--py',(Math.sin(ang)*5*pull)+'px');
+      if(revealed) return;
+      /* proximity dissolve */
+      const near=gsapFreeClamp(1-dist/(mr.width*1.55));
+      const radius=near*mr.width*.95;
+      setReveal(((e.clientX-mr.left)/mr.width*100),((e.clientY-mr.top)/mr.height*100),
+                radius, String(1-near*.88));
+      hint.classList.toggle('hide',near>.35);
+      if(dist<mr.width*.58) fullReveal(2800);
+    },{passive:true});
+    hero.addEventListener('pointerleave',()=>{
+      if(!revealed){ setReveal(50,50,0,1); hint.classList.remove('hide'); }
+      mask.style.setProperty('--px','0px'); mask.style.setProperty('--py','0px');
+    });
+  }
+  function gsapFreeClamp(v){ return Math.max(0,Math.min(1,v)); }
+  fig.addEventListener('click',()=>{
     burst(fig,'#e60012');
-    if(reduced) return;
-    const r=stage.getBoundingClientRect();
-    for(let i=0;i<3;i++){
-      const rip=document.createElement('span'); rip.className='stage-ripple';
-      const size=60+i*70;
-      rip.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;width:${size}px;height:${size}px`;
-      stage.appendChild(rip);
-      rip.animate([
-        {transform:'translate(-50%,-50%) scale(.35)',opacity:.85},
-        {transform:'translate(-50%,-50%) scale(1.9)',opacity:0}
-      ],{duration:850+i*220,delay:i*110,easing:'cubic-bezier(.17,.84,.44,1)'}).onfinish=()=>rip.remove();
-    }
-    if(hasGsap) gsap.fromTo(fig,{scale:.965},{scale:1,duration:.9,ease:'elastic.out(1,.45)'});
+    fullReveal(3200);
+    if(hasGsap&&!reduced) gsap.fromTo(fig,{scale:.97},{scale:1,duration:.9,ease:'elastic.out(1,.45)'});
   });
+  /* story beat: after the rise, real face flashes, then mask grows */
+  if(!reduced) setTimeout(()=>fullReveal(1900),2100);
+  else { mask.style.opacity=0; hint.classList.add('hide'); }
 })();
 
 /* cursor star trail */
@@ -284,10 +320,18 @@ if(hasGsap && !reduced){
     }));
   }
 
-  gsap.fromTo('[data-hero]',{y:44,opacity:0,filter:'blur(10px)'},
-    {y:0,opacity:1,filter:'blur(0px)',duration:1,stagger:.11,ease:'power3.out',delay:.25,clearProps:'filter'});
-  gsap.fromTo('.hero-stage',{y:60,opacity:0,scale:.965},
-    {y:0,opacity:1,scale:1,duration:1.25,ease:'power3.out',delay:.4});
+  gsap.set('#stagePhoto',{xPercent:-50,x:0});
+  const intro=gsap.timeline({delay:.15});
+  intro.fromTo('.giant-line>span',{yPercent:118,rotate:4},
+      {yPercent:0,rotate:0,duration:1.15,stagger:.14,ease:'power4.out'})
+    .fromTo('#stagePhoto',{yPercent:64,scale:.94},
+      {yPercent:0,scale:1,duration:1.55,ease:'expo.out'},'-=.75')
+    .fromTo('.hero-top',{y:-26,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out'},'-=1.1')
+    .fromTo('.float-chip',{y:34,opacity:0,scale:.85},
+      {y:0,opacity:1,scale:1,duration:.8,stagger:.13,ease:'back.out(1.7)'},'-=.7')
+    .fromTo('.hero-bottom',{y:52,opacity:0,filter:'blur(8px)'},
+      {y:0,opacity:1,filter:'blur(0px)',duration:.95,ease:'power3.out',clearProps:'filter'},'-=.55')
+    .fromTo('#maskHint',{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:'power2.out'},'-=.35');
   gsap.to('.float-chip',{y:-11,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.45});
   gsap.to('.stage-ring',{y:-10,duration:3.4,ease:'sine.inOut',yoyo:true,repeat:-1});
   gsap.to('#stagePhoto',{yPercent:7,ease:'none',
