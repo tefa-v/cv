@@ -5,7 +5,6 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const hasGsap=typeof window.gsap!=='undefined';
 
-/* theme */
 try{ if(localStorage.getItem('tefa-theme')==='dark') document.body.classList.add('dark'); }catch(e){}
 $('#themeBtn').addEventListener('click',()=>{
   const dark=document.body.classList.toggle('dark');
@@ -13,11 +12,6 @@ $('#themeBtn').addEventListener('click',()=>{
   burst($('#themeBtn'), dark?'#ff8a94':'#e60012');
 });
 
-
-/* ===== Splash: a wall of dark blocks; the blocks under TEFA rise
-   toward the viewer in a sweep, glow red at their edges, then the
-   whole wall falls away from the middle and the hero is behind it.
-   Any interaction skips ahead. Inspired by the reference loader. ===== */
 (function(){
   const loader=$('#loader'), cv=$('#splashCanvas');
   let started=false;
@@ -109,8 +103,6 @@ $('#themeBtn').addEventListener('click',()=>{
   setTimeout(startHero,4200);
 })();
 
-
-/* rotating role */
 const roles=['ذكاء اصطناعي','أتمتة أنظمة','بوتات تيليجرام','واجهات حية','حلول متكاملة'];
 let roleIdx=0; const roleEl=$('#roleSwap');
 if(!reduced) setInterval(()=>{
@@ -123,7 +115,6 @@ if(!reduced) setInterval(()=>{
   } else roleEl.textContent=roles[roleIdx];
 },2600);
 
-/* star burst */
 function burst(el,color){
   if(reduced) return;
   const r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
@@ -141,7 +132,6 @@ function burst(el,color){
 }
 $('#starBtn').addEventListener('click',e=>burst(e.currentTarget));
 
-/* custom cursor + magnetic */
 if(finePointer && !reduced){
   document.body.classList.add('custom-cursor');
   const dot=$('.cursor-dot'), ring=$('.cursor-ring'), label=$('.cursor-ring span');
@@ -174,7 +164,6 @@ if(finePointer && !reduced){
   });
 }
 
-/* hero stage parallax */
 const stage=$('#heroStage'), photo=$('#stagePhoto'), heroSec=$('#home');
 if(finePointer && !reduced && stage){
   const layers=$$('[data-depth]',stage).map(el=>({el,d:+el.dataset.depth,
@@ -198,7 +187,6 @@ if(finePointer && !reduced && stage){
   });
 }
 
-/* spotlight cards */
 if(finePointer) $$('.spotlight').forEach(card=>{
   card.addEventListener('pointermove',e=>{
     const r=card.getBoundingClientRect();
@@ -207,7 +195,6 @@ if(finePointer) $$('.spotlight').forEach(card=>{
   },{passive:true});
 });
 
-/* type lab */
 const labWord=$('#labWord');
 function syncLab(){
   const size=+$('#labSize').value, weight=+$('#labWeight').value, stretch=+$('#labStretch').value;
@@ -222,7 +209,6 @@ function syncLab(){
 ['labSize','labWeight','labStretch'].forEach(id=>$('#'+id).addEventListener('input',syncLab));
 syncLab();
 
-/* contact -> WhatsApp */
 $('#contactForm').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('#fName').value.trim(), type=$('#fType').value.trim(), msg=$('#fMsg').value.trim();
@@ -230,7 +216,6 @@ $('#contactForm').addEventListener('submit',e=>{
   open('https://wa.me/201007753783?text='+encodeURIComponent(text),'_blank','noopener');
 });
 
-/* progress, to-top, active nav */
 const progress=$('#progress'), toTop=$('#toTop');
 function onScroll(){
   const max=document.documentElement.scrollHeight-innerHeight;
@@ -249,17 +234,9 @@ const io=new IntersectionObserver(entries=>{
 },{rootMargin:'-38% 0px -52% 0px'});
 $$('main section[id]').forEach(s=>io.observe(s));
 
-
-
-
-/* ===== V4: Venom symbiote portrait (WebGL) =====
-   Two aligned pictures, one canvas. Entrance: the symbiote covers
-   Tefaa completely, then dissolves with a burning noise edge into
-   the real man. His real eyes follow the cursor (gaze warp + blink).
-   Passing the cursor over him wakes the symbiote back along a trail. */
 const venomState={burn:0,glow:1,ready:false};
 (function(){
-  const fig=$('#stagePhoto'), canvas=$('#venomCanvas'), hint=$('#maskHint');
+  const fig=$('#stagePhoto'), canvas=$('#venomCanvas');
   if(!fig||!canvas) return;
   const img=fig.querySelector('img');
   const VENOM_SRC='assets/img/tefa-venom.webp';
@@ -287,8 +264,6 @@ const venomState={burn:0,glow:1,ready:false};
       void main(){
         vec2 u=uv;
         float n=fbm(u*vec2(9.,12.));
-        /* natural head turn in every direction: bilinear blend of
-           nine aligned portraits above the shoulders; body stays */
         float gx=sign(gaze.x)*pow(abs(gaze.x),.65);
         float gy=sign(gaze.y)*pow(abs(gaze.y),.65);
         vec4 Rc=texture(real,u);
@@ -301,11 +276,9 @@ const venomState={burn:0,glow:1,ready:false};
         float headMask=smoothstep(.52,.74,u.y);
         vec4 R=mix(Rc,turned,headMask);
         vec4 V=texture(venom,u);
-        /* entrance dissolve: burning front expands from the face */
         float r=distance((u-vec2(.505,.76))*vec2(1.15,1.),vec2(0.));
         float a=burn*1.55-r-(n-.5)*.42;
         float front=1.-smoothstep(-.015,.03,a);
-        /* cursor trail wakes the symbiote back */
         float m=texture(trail,u).r;
         float b=m-.42-(n-.5)*.55;
         float trailM=smoothstep(-.02,.09,b)*step(.999,burn);
@@ -411,11 +384,10 @@ const venomState={burn:0,glow:1,ready:false};
     })(performance.now());
     venomState.ready=true;
     img.style.opacity='0';
-    if(reduced){ venomState.burn=1; hint.classList.add('hide'); }
+    if(reduced){ venomState.burn=1; }
   }).catch(()=>{ venomState.burn=1; });
 })();
 
-/* cursor star trail */
 if(finePointer && !reduced){
   let lastTrail=0;
   addEventListener('pointermove',e=>{
@@ -431,7 +403,6 @@ if(finePointer && !reduced){
   },{passive:true});
 }
 
-/* project filter */
 $$('.filter-bar button').forEach(btn=>btn.addEventListener('click',()=>{
   $$('.filter-bar button').forEach(b=>b.classList.toggle('active',b===btn));
   const f=btn.dataset.filter;
@@ -446,7 +417,6 @@ $$('.filter-bar button').forEach(btn=>btn.addEventListener('click',()=>{
   if(hasGsap&&typeof ScrollTrigger!=='undefined') setTimeout(()=>ScrollTrigger.refresh(),80);
 }));
 
-/* FAQ accordion */
 $$('.faq').forEach(item=>{
   const btn=item.querySelector('button'), ans=item.querySelector('.answer');
   btn.addEventListener('click',()=>{
@@ -461,17 +431,14 @@ $$('.faq').forEach(item=>{
   });
 });
 
-/* sticky WhatsApp CTA */
 const stickyWa=$('#stickyWa');
 addEventListener('scroll',()=>stickyWa.classList.toggle('show',scrollY>innerHeight*.85),{passive:true});
 
-/* counters + skills (final state helper) */
 function finishStats(){
   $$('[data-count]').forEach(el=>el.textContent=el.dataset.count);
   $$('.skill-fill').forEach(el=>el.style.width=el.dataset.percent+'%');
 }
 
-/* GSAP choreography */
 if(hasGsap && !reduced){
   gsap.registerPlugin(ScrollTrigger);
 
@@ -499,7 +466,6 @@ if(hasGsap && !reduced){
       {y:0,opacity:1,scale:1,duration:.8,stagger:.13,ease:'back.out(1.7)'},'-=.7')
     .fromTo('.hero-bottom',{y:52,opacity:0,filter:'blur(8px)'},
       {y:0,opacity:1,filter:'blur(0px)',duration:.95,ease:'power3.out',clearProps:'filter'},'-=.55')
-    .fromTo('#maskHint',{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:'power2.out'},'-=.35')
     .to(venomState,{burn:1,glow:0,duration:1.9,ease:'power2.inOut'},'+=.25');
   gsap.to('.float-chip',{y:-11,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.45});
   gsap.to('.stage-ring',{y:-10,duration:3.4,ease:'sine.inOut',yoyo:true,repeat:-1});
@@ -551,8 +517,7 @@ if(hasGsap && !reduced){
   gsap.fromTo('#footerWord',{y:70,opacity:.25},{y:0,opacity:1,ease:'none',
     scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:1}});
 
-
-  /* V2 scroll choreography everywhere */
+  
   $$('.section-title').forEach(title=>{
     const walk=(node)=>{
       [...node.childNodes].forEach(child=>{
