@@ -13,10 +13,108 @@ $('#themeBtn').addEventListener('click',()=>{
   burst($('#themeBtn'), dark?'#ff8a94':'#e60012');
 });
 
-/* loader */
-const hideLoader=()=>$('#loader').classList.add('done');
-addEventListener('load',()=>setTimeout(hideLoader,350));
-setTimeout(hideLoader,1600);
+
+/* ===== Splash: a wall of dark blocks; the blocks under «ت» rise
+   toward the viewer in a sweep, glow red at their edges, then the
+   whole wall falls away from the middle and the hero is behind it.
+   Any interaction skips ahead. Inspired by the reference loader. ===== */
+(function(){
+  const loader=$('#loader'), cv=$('#splashCanvas');
+  let started=false;
+  const startHero=()=>{ if(!started){ started=true; if(window.__startIntro) window.__startIntro(); } };
+  if(reduced||!cv){ loader.classList.add('done'); startHero(); return; }
+  const ctx=cv.getContext('2d');
+  const T=[
+    '...XX.XX...',
+    '...XX.XX...',
+    '...........',
+    '..XXXXXXX..',
+    '.XX.....XX.',
+    'XX.......XX',
+    'XX.......XX',
+    'XX.......XX',
+    '.XX.....XX.',
+    '..XX...XX..',
+    '...XXXXX...',
+    '...........',
+    '...........'];
+  let W,H,cell,cols,rows,cells=[],t0=performance.now(),skipAt=0,done=false;
+  function build(){
+    const dpr=Math.min(1.6,devicePixelRatio||1);
+    W=innerWidth; H=innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    cell=Math.max(34,Math.min(58,Math.min(W,H)/13));
+    cols=Math.ceil(W/cell)+1; rows=Math.ceil(H/cell)+1;
+    const tw=T[0].length, th=T.length;
+    const ox=(cols-tw)/2, oy=(rows-th)/2-.6;
+    cells=[];
+    let seed=7; const rnd=()=> (seed=(seed*16807)%2147483647)/2147483647;
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){
+      const li=Math.round(i-ox), lj=Math.round(j-oy);
+      const letter=lj>=0&&lj<th&&li>=0&&li<tw&&T[lj][li]==='X';
+      cells.push({x:i*cell,y:j*cell,i,j,letter,r:rnd(),
+        dist:Math.hypot(i-cols/2,(j-rows/2)*1.15)});
+    }
+  }
+  build(); addEventListener('resize',build);
+  const clamp01=v=>Math.max(0,Math.min(1,v));
+  const smooth=v=>{v=clamp01(v);return v*v*(3-2*v);};
+  const back=v=>{v=clamp01(v);const y=v-1;return 1+2.2*y*y*y+1.2*y*y;};
+  function frame(now){
+    if(done) return;
+    let t=(now-t0)/1000;
+    if(skipAt) t=2.05+(now-skipAt)/1000*1.6;
+    ctx.fillStyle='#141416'; ctx.fillRect(0,0,W,H);
+    const maxDist=Math.hypot(cols/2,rows/2);
+    for(const c of cells){
+      const start=.18+1.05*(c.i/cols)+c.r*.14;
+      const rise=c.letter?back((t-start)/.55):0;
+      const go=2.05+(c.dist/maxDist)*.55+c.r*.1;
+      const fall=clamp01((t-go)/.6);
+      if(fall>=1) continue;
+      const drop=fall*fall*H*.95;
+      const size=cell*(1+rise*.34)*(1-fall*.25);
+      const cx=c.x+cell/2, cy=c.y+cell/2+drop;
+      const x=cx-size/2+1.5, y=cy-size/2+1.5, w=size-3;
+      const idle=.05*Math.sin(c.i*1.05+t*2.2)*Math.sin(c.j*1.25-t*1.6)*(1-smooth((t-1.5)/.7));
+      const lift=rise+idle;
+      ctx.globalAlpha=1-fall*.85;
+      if(c.letter&&rise>0){
+        ctx.shadowColor='rgba(230,0,18,.75)';
+        ctx.shadowBlur=26*rise;
+        ctx.shadowOffsetY=14*rise;
+      } else { ctx.shadowBlur=0; ctx.shadowOffsetY=0; }
+      const g=ctx.createLinearGradient(x,y,x,y+w);
+      if(c.letter){
+        const k=smooth(rise);
+        g.addColorStop(0,`rgb(${52+150*k},${52+148*k},${58+150*k})`);
+        g.addColorStop(1,`rgb(${30+70*k},${30+68*k},${36+72*k})`);
+      }else{
+        const v=30+lift*36+c.r*7;
+        g.addColorStop(0,`rgb(${v+9},${v+9},${v+13})`);
+        g.addColorStop(1,`rgb(${v-7},${v-7},${v-3})`);
+      }
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.roundRect(x,y,w,w,Math.min(9,w*.16)); ctx.fill();
+      ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+      if(c.letter&&rise>.15){
+        ctx.strokeStyle=`rgba(255,36,56,${.55*smooth(rise)*(1-fall)})`;
+        ctx.lineWidth=1.6;
+        ctx.beginPath(); ctx.roundRect(x+.8,y+.8,w-1.6,w-1.6,Math.min(9,w*.16)); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=1;
+    if(t>=2.05) startHero();
+    if(t>=3.35){ done=true; loader.classList.add('done');
+      setTimeout(()=>loader.remove(),650); return; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  const skip=()=>{ if(!skipAt&&(performance.now()-t0)>420) skipAt=performance.now(); };
+  ['pointerdown','wheel','touchmove','keydown'].forEach(n=>addEventListener(n,skip,{passive:true,once:false}));
+  setTimeout(startHero,4200);
+})();
+
 
 /* rotating role */
 const roles=['ذكاء اصطناعي','أتمتة أنظمة','بوتات تيليجرام','واجهات حية','حلول متكاملة'];
@@ -171,8 +269,9 @@ const venomState={burn:0,glow:1,ready:false};
   if(!fig||!canvas) return;
   const img=fig.querySelector('img');
   const VENOM_SRC='assets/img/tefa-venom.webp';
+  const LOOK_L='assets/img/tefa-look-left.webp', LOOK_R='assets/img/tefa-look-right.webp';
   const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
-  Promise.all([load(img.getAttribute('src')),load(VENOM_SRC)]).then(([real,venom])=>{
+  Promise.all([load(img.getAttribute('src')),load(VENOM_SRC),load(LOOK_L),load(LOOK_R)]).then(([real,venom,lookL,lookR])=>{
     const gl=canvas.getContext('webgl2',{alpha:true,antialias:false});
     if(!gl){ venomState.burn=1; return; }
     const VS=`#version 300 es
@@ -181,7 +280,7 @@ const venomState={burn:0,glow:1,ready:false};
     const FS=`#version 300 es
       precision highp float;
       in vec2 uv; out vec4 o;
-      uniform sampler2D real,venom,trail;
+      uniform sampler2D real,venom,trail,lookL,lookR;
       uniform float burn,glow,blink,time;
       uniform vec2 gaze;
       float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -191,17 +290,15 @@ const venomState={burn:0,glow:1,ready:false};
       void main(){
         vec2 u=uv;
         float n=fbm(u*vec2(9.,12.));
-        /* gaze warp: real eyes (and a whisper of the head) follow the cursor */
-        vec2 e1=vec2(.450,.815), e2=vec2(.578,.815);
-        float g1=exp(-pow(distance(u*vec2(1.39,1.),e1*vec2(1.39,1.))/.055,2.));
-        float g2=exp(-pow(distance(u*vec2(1.39,1.),e2*vec2(1.39,1.))/.055,2.));
-        float head=exp(-pow(distance(u*vec2(1.39,1.),vec2(.514,.78)*vec2(1.39,1.))/.30,2.));
-        vec2 warp=gaze*(max(g1,g2)*.027+head*.009);
-        vec2 ru=u-warp;
-        /* blink: squash the eye band vertically for a blink */
-        float band=smoothstep(.045,.012,abs(u.y-.815))*step(.36,u.x)*step(u.x,.67);
-        ru.y=mix(ru.y,.815+(ru.y-.815)*(1.+.9*blink),band*blink);
-        vec4 R=texture(real,ru);
+        /* natural head turn: blend aligned look-left / look-right
+           portraits above the shoulders; the body never moves */
+        vec4 Rc=texture(real,u);
+        vec4 Rl=texture(lookL,u);
+        vec4 Rr=texture(lookR,u);
+        float headMask=smoothstep(.52,.74,u.y);
+        float gx=sign(gaze.x)*pow(abs(gaze.x),.65);
+        vec4 turned=gx<0.?mix(Rc,Rl,-gx):mix(Rc,Rr,gx);
+        vec4 R=mix(Rc,turned,headMask);
         vec4 V=texture(venom,u);
         /* entrance dissolve: burning front expands from the face */
         float r=distance((u-vec2(.505,.76))*vec2(1.15,1.),vec2(0.));
@@ -229,16 +326,16 @@ const venomState={burn:0,glow:1,ready:false};
     gl.bindBuffer(gl.ARRAY_BUFFER,buf);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-    const U={}; ['real','venom','trail','burn','glow','blink','time','gaze']
+    const U={}; ['real','venom','trail','lookL','lookR','burn','glow','blink','time','gaze']
       .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
     const MW=260,MH=362;
     const mask=document.createElement('canvas'); mask.width=MW; mask.height=MH;
     const mx=mask.getContext('2d'); mx.fillStyle='#000'; mx.fillRect(0,0,MW,MH);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-    [real,venom,mask].forEach((src,i)=>{
+    [real,venom,mask,lookL,lookR].forEach((src,i)=>{
       const t=gl.createTexture();
       gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,t);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,i<2);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,i!==2);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
@@ -246,6 +343,7 @@ const venomState={burn:0,glow:1,ready:false};
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
     });
     gl.uniform1i(U.real,0); gl.uniform1i(U.venom,1); gl.uniform1i(U.trail,2);
+    gl.uniform1i(U.lookL,3); gl.uniform1i(U.lookR,4);
     let gaze={x:0,y:0}, gazeT={x:0,y:0}, blink=0, nextBlink=performance.now()+2400, blinkT=0;
     const t0=performance.now();
     function size(){
@@ -269,7 +367,7 @@ const venomState={burn:0,glow:1,ready:false};
       const r=fig.getBoundingClientRect();
       const faceCx=r.left+r.width*.505, faceCy=r.top+r.height*.185;
       const dx=e.clientX-faceCx, dy=e.clientY-faceCy;
-      const pull=Math.min(1,Math.hypot(dx,dy)/520);
+      const pull=Math.min(1,Math.hypot(dx,dy)/460);
       const ang=Math.atan2(dy,dx);
       gazeT.x=Math.cos(ang)*pull; gazeT.y=-Math.sin(ang)*pull;
       if(reduced||venomState.burn<1) return;
@@ -304,11 +402,12 @@ const venomState={burn:0,glow:1,ready:false};
       gl.uniform1f(U.glow,venomState.glow);
       gl.uniform1f(U.blink,blink);
       gl.uniform1f(U.time,(now-t0)/1000);
-      gaze.x+=(gazeT.x-gaze.x)*.09; gaze.y+=(gazeT.y-gaze.y)*.09;
+      gaze.x+=(gazeT.x-gaze.x)*.14; gaze.y+=(gazeT.y-gaze.y)*.14;
       gl.uniform2f(U.gaze,gaze.x,gaze.y);
       gl.drawArrays(gl.TRIANGLES,0,3);
     })(performance.now());
     venomState.ready=true;
+    img.style.opacity='0';
     if(reduced){ venomState.burn=1; hint.classList.add('hide'); }
   }).catch(()=>{ venomState.burn=1; });
 })();
@@ -385,7 +484,9 @@ if(hasGsap && !reduced){
   }
 
   gsap.set('#stagePhoto',{xPercent:-50,x:0});
-  const intro=gsap.timeline({delay:.15});
+  const intro=gsap.timeline({paused:true});
+  window.__startIntro=()=>intro.play();
+  setTimeout(()=>intro.play(),4600);
   intro.fromTo('.giant-line>span',{yPercent:118,rotate:4},
       {yPercent:0,rotate:0,duration:1.15,stagger:.14,ease:'power4.out'})
     .fromTo('#stagePhoto',{yPercent:64,scale:.94},
