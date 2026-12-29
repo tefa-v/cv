@@ -159,94 +159,158 @@ $$('main section[id]').forEach(s=>io.observe(s));
 
 
 
-/* ===== V3: one idea — the Code Mask (Venom × Python) =====
-   Masked by default. Its eyes follow your cursor (eye contact).
-   Bring the cursor near the face and the mask dissolves,
-   revealing the real Tefaa. Leave, and the code grows back. */
-(function(){
-  const hero=$('#home'), fig=$('#stagePhoto'), mask=$('#codeMask'), hint=$('#maskHint');
-  if(!hero||!fig||!mask) return;
-  const canvas=$('#codeRain'), ctx=canvas.getContext('2d');
-  const glyphs='def AI {} </> 01 λ π # return import class True False ✦ بنها'.split(' ');
-  let cols=[], raf=null, visible=true;
-  function sizeCanvas(){
-    const r=mask.getBoundingClientRect();
-    canvas.width=Math.max(60,r.width); canvas.height=Math.max(60,r.height);
-    cols=Array.from({length:Math.floor(canvas.width/15)},()=>({y:Math.random()*canvas.height,s:.7+Math.random()*1.7}));
-  }
-  function rain(){
-    if(!visible||reduced){ raf=null; return; }
-    ctx.fillStyle='rgba(7,8,12,.24)'; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.font='700 12px "Space Grotesk",monospace';
-    cols.forEach((c,i)=>{
-      const g=glyphs[Math.floor(Math.random()*glyphs.length)];
-      ctx.fillStyle=Math.random()>.82?'#ffffff':'rgba(255,36,56,.9)';
-      ctx.fillText(g,i*15,c.y);
-      c.y+=c.s*2.1;
-      if(c.y>canvas.height+20){ c.y=-10; c.s=.7+Math.random()*1.7; }
-    });
-    raf=requestAnimationFrame(rain);
-  }
-  sizeCanvas();
-  if(!reduced) raf=requestAnimationFrame(rain);
-  new IntersectionObserver(en=>{
-    visible=en[0].isIntersecting;
-    if(visible&&!raf&&!reduced){ sizeCanvas(); raf=requestAnimationFrame(rain); }
-  }).observe(hero);
-  addEventListener('resize',sizeCanvas,{passive:true});
 
-  let revealed=false, revealTimer=null;
-  function setReveal(px,py,radius,opacity){
-    mask.style.setProperty('--mx',px+'%');
-    mask.style.setProperty('--my',py+'%');
-    mask.style.setProperty('--reveal',radius+'px');
-    mask.style.opacity=opacity;
-  }
-  function fullReveal(holdMs){
-    revealed=true;
-    mask.style.transition='opacity .7s';
-    mask.style.opacity=0;
-    hint.classList.add('hide');
-    clearTimeout(revealTimer);
-    revealTimer=setTimeout(()=>{
-      revealed=false;
-      mask.style.opacity=1;
-      setReveal(50,50,0,1);
-    },holdMs||2600);
-  }
-  if(finePointer && !reduced){
-    addEventListener('pointermove',e=>{
-      const fr=fig.getBoundingClientRect(), mr=mask.getBoundingClientRect();
-      const faceCx=mr.left+mr.width/2, faceCy=mr.top+mr.height/2;
-      const dx=e.clientX-faceCx, dy=e.clientY-faceCy;
-      const dist=Math.hypot(dx,dy);
-      /* eye contact: pupils track the cursor */
-      const ang=Math.atan2(dy,dx), pull=Math.min(1,dist/420);
-      mask.style.setProperty('--px',(Math.cos(ang)*7*pull)+'px');
-      mask.style.setProperty('--py',(Math.sin(ang)*5*pull)+'px');
-      if(revealed) return;
-      /* proximity dissolve */
-      const near=gsapFreeClamp(1-dist/(mr.width*1.55));
-      const radius=near*mr.width*.95;
-      setReveal(((e.clientX-mr.left)/mr.width*100),((e.clientY-mr.top)/mr.height*100),
-                radius, String(1-near*.88));
-      hint.classList.toggle('hide',near>.35);
-      if(dist<mr.width*.58) fullReveal(2800);
-    },{passive:true});
-    hero.addEventListener('pointerleave',()=>{
-      if(!revealed){ setReveal(50,50,0,1); hint.classList.remove('hide'); }
-      mask.style.setProperty('--px','0px'); mask.style.setProperty('--py','0px');
+/* ===== V4: Venom symbiote portrait (WebGL) =====
+   Two aligned pictures, one canvas. Entrance: the symbiote covers
+   Tefaa completely, then dissolves with a burning noise edge into
+   the real man. His real eyes follow the cursor (gaze warp + blink).
+   Passing the cursor over him wakes the symbiote back along a trail. */
+const venomState={burn:0,glow:1,ready:false};
+(function(){
+  const fig=$('#stagePhoto'), canvas=$('#venomCanvas'), hint=$('#maskHint');
+  if(!fig||!canvas) return;
+  const img=fig.querySelector('img');
+  const VENOM_SRC='assets/img/tefa-venom.webp';
+  const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
+  Promise.all([load(img.getAttribute('src')),load(VENOM_SRC)]).then(([real,venom])=>{
+    const gl=canvas.getContext('webgl2',{alpha:true,antialias:false});
+    if(!gl){ venomState.burn=1; return; }
+    const VS=`#version 300 es
+      layout(location=0) in vec2 p; out vec2 uv;
+      void main(){ uv=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
+    const FS=`#version 300 es
+      precision highp float;
+      in vec2 uv; out vec4 o;
+      uniform sampler2D real,venom,trail;
+      uniform float burn,glow,blink,time;
+      uniform vec2 gaze;
+      float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+      float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+      float fbm(vec2 p){ return noise(p)*.55+noise(p*2.3)*.3+noise(p*5.1)*.15; }
+      void main(){
+        vec2 u=uv;
+        float n=fbm(u*vec2(9.,12.));
+        /* gaze warp: real eyes (and a whisper of the head) follow the cursor */
+        vec2 e1=vec2(.450,.815), e2=vec2(.578,.815);
+        float g1=exp(-pow(distance(u*vec2(1.39,1.),e1*vec2(1.39,1.))/.055,2.));
+        float g2=exp(-pow(distance(u*vec2(1.39,1.),e2*vec2(1.39,1.))/.055,2.));
+        float head=exp(-pow(distance(u*vec2(1.39,1.),vec2(.514,.78)*vec2(1.39,1.))/.30,2.));
+        vec2 warp=gaze*(max(g1,g2)*.027+head*.009);
+        vec2 ru=u-warp;
+        /* blink: squash the eye band vertically for a blink */
+        float band=smoothstep(.045,.012,abs(u.y-.815))*step(.36,u.x)*step(u.x,.67);
+        ru.y=mix(ru.y,.815+(ru.y-.815)*(1.+.9*blink),band*blink);
+        vec4 R=texture(real,ru);
+        vec4 V=texture(venom,u);
+        /* entrance dissolve: burning front expands from the face */
+        float r=distance((u-vec2(.505,.76))*vec2(1.15,1.),vec2(0.));
+        float a=burn*1.55-r-(n-.5)*.42;
+        float front=1.-smoothstep(-.015,.03,a);
+        /* cursor trail wakes the symbiote back */
+        float m=texture(trail,u).r;
+        float b=m-.42-(n-.5)*.55;
+        float trailM=smoothstep(-.02,.09,b)*step(.999,burn);
+        float M=max(front,trailM);
+        vec4 c=mix(R,V,M);
+        float edge=exp(-abs(a)*34.)*step(.001,burn)*step(burn,.999)
+                  +exp(-abs(b)*15.)*smoothstep(.05,.35,m)*step(.999,burn);
+        c.rgb+=vec3(.9,.05,.1)*edge*c.a*(.55+.45*glow);
+        c.rgb+=vec3(.25,.02,.05)*pow(edge,3.)*c.a;
+        o=c;
+      }`;
+    function shader(type,src){ const sh=gl.createShader(type); gl.shaderSource(sh,src); gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; }
+    const prog=gl.createProgram();
+    gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));
+    gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    const buf=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const U={}; ['real','venom','trail','burn','glow','blink','time','gaze']
+      .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
+    const MW=260,MH=362;
+    const mask=document.createElement('canvas'); mask.width=MW; mask.height=MH;
+    const mx=mask.getContext('2d'); mx.fillStyle='#000'; mx.fillRect(0,0,MW,MH);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    [real,venom,mask].forEach((src,i)=>{
+      const t=gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,i<2);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
     });
-  }
-  function gsapFreeClamp(v){ return Math.max(0,Math.min(1,v)); }
-  fig.addEventListener('click',()=>{
-    burst(fig,'#e60012');
-    fullReveal(3200);
-    if(hasGsap&&!reduced) gsap.fromTo(fig,{scale:.97},{scale:1,duration:.9,ease:'elastic.out(1,.45)'});
-  });
-  /* story beat: after the rise, real face flashes, then mask grows */
-  if(!reduced) setTimeout(()=>fullReveal(1900),2100);
-  else { mask.style.opacity=0; hint.classList.add('hide'); }
+    gl.uniform1i(U.real,0); gl.uniform1i(U.venom,1); gl.uniform1i(U.trail,2);
+    let gaze={x:0,y:0}, gazeT={x:0,y:0}, blink=0, nextBlink=performance.now()+2400, blinkT=0;
+    const t0=performance.now();
+    function size(){
+      if(!canvas.clientWidth) return;
+      const dpr=Math.min(2,devicePixelRatio||1);
+      canvas.width=Math.floor(canvas.clientWidth*dpr);
+      canvas.height=Math.floor(canvas.clientHeight*dpr);
+      gl.viewport(0,0,canvas.width,canvas.height);
+    }
+    new ResizeObserver(size).observe(canvas); size();
+    let trailLeft=0,lx=null,ly=0,visible=true;
+    new IntersectionObserver(en=>{visible=en[0].isIntersecting;}).observe(fig);
+    function dab(x,y){
+      const g=mx.createRadialGradient(x,y,0,x,y,40);
+      g.addColorStop(0,'rgba(255,255,255,.6)');
+      g.addColorStop(.55,'rgba(255,255,255,.28)');
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      mx.fillStyle=g; mx.fillRect(x-40,y-40,80,80);
+    }
+    addEventListener('pointermove',e=>{
+      const r=fig.getBoundingClientRect();
+      const faceCx=r.left+r.width*.505, faceCy=r.top+r.height*.185;
+      const dx=e.clientX-faceCx, dy=e.clientY-faceCy;
+      const pull=Math.min(1,Math.hypot(dx,dy)/520);
+      const ang=Math.atan2(dy,dx);
+      gazeT.x=Math.cos(ang)*pull; gazeT.y=-Math.sin(ang)*pull;
+      if(reduced||venomState.burn<1) return;
+      const x=(e.clientX-r.left)/r.width*MW, y=(e.clientY-r.top)/r.height*MH;
+      if(x<-50||x>MW+50||y<-50||y>MH+50){ lx=null; return; }
+      if(lx===null){ lx=x; ly=y; }
+      const steps=Math.max(1,Math.ceil(Math.hypot(x-lx,y-ly)/10));
+      for(let i=1;i<=steps;i++) dab(lx+(x-lx)*i/steps,ly+(y-ly)*i/steps);
+      lx=x; ly=y; trailLeft=130;
+    },{passive:true});
+    fig.addEventListener('click',()=>{
+      burst(fig,'#e60012');
+      if(hasGsap&&!reduced&&venomState.burn>=1){
+        gsap.timeline()
+          .to(venomState,{burn:0,duration:.55,ease:'power2.in'})
+          .to(venomState,{burn:1,duration:1.7,ease:'power2.inOut',delay:.45});
+      }
+    });
+    (function loop(now){
+      requestAnimationFrame(loop);
+      if(!visible) return;
+      if(trailLeft>0){
+        mx.fillStyle='rgba(0,0,0,.038)'; mx.fillRect(0,0,MW,MH);
+        if(--trailLeft===0){ mx.fillStyle='#000'; mx.fillRect(0,0,MW,MH); }
+        gl.activeTexture(gl.TEXTURE2);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mask);
+      }
+      if(!reduced&&now>nextBlink){ blinkT=now; nextBlink=now+2600+Math.random()*2600; }
+      const bp=(now-blinkT)/240;
+      blink=bp<1?Math.sin(bp*Math.PI):0;
+      gl.uniform1f(U.burn,reduced?1:venomState.burn);
+      gl.uniform1f(U.glow,venomState.glow);
+      gl.uniform1f(U.blink,blink);
+      gl.uniform1f(U.time,(now-t0)/1000);
+      gaze.x+=(gazeT.x-gaze.x)*.09; gaze.y+=(gazeT.y-gaze.y)*.09;
+      gl.uniform2f(U.gaze,gaze.x,gaze.y);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    })(performance.now());
+    venomState.ready=true;
+    if(reduced){ venomState.burn=1; hint.classList.add('hide'); }
+  }).catch(()=>{ venomState.burn=1; });
 })();
 
 /* cursor star trail */
@@ -331,7 +395,8 @@ if(hasGsap && !reduced){
       {y:0,opacity:1,scale:1,duration:.8,stagger:.13,ease:'back.out(1.7)'},'-=.7')
     .fromTo('.hero-bottom',{y:52,opacity:0,filter:'blur(8px)'},
       {y:0,opacity:1,filter:'blur(0px)',duration:.95,ease:'power3.out',clearProps:'filter'},'-=.55')
-    .fromTo('#maskHint',{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:'power2.out'},'-=.35');
+    .fromTo('#maskHint',{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:'power2.out'},'-=.35')
+    .to(venomState,{burn:1,glow:0,duration:1.9,ease:'power2.inOut'},'+=.25');
   gsap.to('.float-chip',{y:-11,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.45});
   gsap.to('.stage-ring',{y:-10,duration:3.4,ease:'sine.inOut',yoyo:true,repeat:-1});
   gsap.to('#stagePhoto',{yPercent:7,ease:'none',
