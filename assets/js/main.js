@@ -399,7 +399,8 @@ if(hasGsap && !reduced){
     .to(venomState,{burn:1,glow:0,duration:1.9,ease:'power2.inOut'},'+=.25');
   gsap.to('.float-chip',{y:-11,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.45});
   gsap.to('.stage-ring',{y:-10,duration:3.4,ease:'sine.inOut',yoyo:true,repeat:-1});
-  gsap.to('#stagePhoto',{yPercent:7,ease:'none',
+  gsap.fromTo('#stagePhoto',{yPercent:0,scale:1,rotate:0},
+    {yPercent:6,scale:.94,rotate:-1.2,ease:'none',immediateRender:false,
     scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:1}});
 
   const track=$('#marqueeTrack');
@@ -469,8 +470,6 @@ if(hasGsap && !reduced){
       {yPercent:0,rotate:0,duration:.95,stagger:.055,ease:'power4.out',
        scrollTrigger:{trigger:title,start:'top 88%',once:true}});
   });
-  gsap.to('#stagePhoto',{scale:.93,rotate:-1.6,ease:'none',
-    scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:1}});
   gsap.fromTo('#journeyLine',{scaleY:0},{scaleY:1,ease:'none',
     scrollTrigger:{trigger:'.journey',start:'top 75%',end:'bottom 55%',scrub:1}});
   $$('.mini-visual b,.project-visual .big').forEach(el=>{
