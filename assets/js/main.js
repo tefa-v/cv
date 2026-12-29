@@ -14,7 +14,7 @@ $('#themeBtn').addEventListener('click',()=>{
 });
 
 
-/* ===== Splash: a wall of dark blocks; the blocks under «ت» rise
+/* ===== Splash: a wall of dark blocks; the blocks under TEFA rise
    toward the viewer in a sweep, glow red at their edges, then the
    whole wall falls away from the middle and the hero is behind it.
    Any interaction skips ahead. Inspired by the reference loader. ===== */
@@ -25,28 +25,22 @@ $('#themeBtn').addEventListener('click',()=>{
   if(reduced||!cv){ loader.classList.add('done'); startHero(); return; }
   const ctx=cv.getContext('2d');
   const T=[
-    '...XX.XX...',
-    '...XX.XX...',
-    '...........',
-    '..XXXXXXX..',
-    '.XX.....XX.',
-    'XX.......XX',
-    'XX.......XX',
-    'XX.......XX',
-    '.XX.....XX.',
-    '..XX...XX..',
-    '...XXXXX...',
-    '...........',
-    '...........'];
+    'XXXXX.XXXXX.XXXXX..XXX..',
+    '..X...X.....X.....X...X.',
+    '..X...X.....X.....X...X.',
+    '..X...XXXX..XXXX..XXXXX.',
+    '..X...X.....X.....X...X.',
+    '..X...X.....X.....X...X.',
+    '..X...XXXXX.X.....X...X.'];
   let W,H,cell,cols,rows,cells=[],t0=performance.now(),skipAt=0,done=false;
   function build(){
     const dpr=Math.min(1.6,devicePixelRatio||1);
     W=innerWidth; H=innerHeight;
     cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    cell=Math.max(34,Math.min(58,Math.min(W,H)/13));
+    cell=Math.max(16,Math.min(52,Math.min(W/27,H/11)));
     cols=Math.ceil(W/cell)+1; rows=Math.ceil(H/cell)+1;
     const tw=T[0].length, th=T.length;
-    const ox=(cols-tw)/2, oy=(rows-th)/2-.6;
+    const ox=(cols-tw)/2, oy=(rows-th)/2-1.1;
     cells=[];
     let seed=7; const rnd=()=> (seed=(seed*16807)%2147483647)/2147483647;
     for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){
@@ -269,9 +263,12 @@ const venomState={burn:0,glow:1,ready:false};
   if(!fig||!canvas) return;
   const img=fig.querySelector('img');
   const VENOM_SRC='assets/img/tefa-venom.webp';
-  const LOOK_L='assets/img/tefa-look-left.webp', LOOK_R='assets/img/tefa-look-right.webp';
+  const LOOK={l:'assets/img/tefa-look-left.webp',r:'assets/img/tefa-look-right.webp',
+    u:'assets/img/tefa-look-up.webp',d:'assets/img/tefa-look-down.webp',
+    ul:'assets/img/tefa-look-up-left.webp',ur:'assets/img/tefa-look-up-right.webp',
+    dl:'assets/img/tefa-look-down-left.webp',dr:'assets/img/tefa-look-down-right.webp'};
   const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
-  Promise.all([load(img.getAttribute('src')),load(VENOM_SRC),load(LOOK_L),load(LOOK_R)]).then(([real,venom,lookL,lookR])=>{
+  Promise.all([load(img.getAttribute('src')),load(VENOM_SRC),load(LOOK.l),load(LOOK.r),load(LOOK.u),load(LOOK.d),load(LOOK.ul),load(LOOK.ur),load(LOOK.dl),load(LOOK.dr)]).then(([real,venom,lookL,lookR,lookU,lookD,lookUL,lookUR,lookDL,lookDR])=>{
     const gl=canvas.getContext('webgl2',{alpha:true,antialias:false});
     if(!gl){ venomState.burn=1; return; }
     const VS=`#version 300 es
@@ -280,7 +277,7 @@ const venomState={burn:0,glow:1,ready:false};
     const FS=`#version 300 es
       precision highp float;
       in vec2 uv; out vec4 o;
-      uniform sampler2D real,venom,trail,lookL,lookR;
+      uniform sampler2D real,venom,trail,lookL,lookR,lookU,lookD,lookUL,lookUR,lookDL,lookDR;
       uniform float burn,glow,blink,time;
       uniform vec2 gaze;
       float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -290,14 +287,18 @@ const venomState={burn:0,glow:1,ready:false};
       void main(){
         vec2 u=uv;
         float n=fbm(u*vec2(9.,12.));
-        /* natural head turn: blend aligned look-left / look-right
-           portraits above the shoulders; the body never moves */
-        vec4 Rc=texture(real,u);
-        vec4 Rl=texture(lookL,u);
-        vec4 Rr=texture(lookR,u);
-        float headMask=smoothstep(.52,.74,u.y);
+        /* natural head turn in every direction: bilinear blend of
+           nine aligned portraits above the shoulders; body stays */
         float gx=sign(gaze.x)*pow(abs(gaze.x),.65);
-        vec4 turned=gx<0.?mix(Rc,Rl,-gx):mix(Rc,Rr,gx);
+        float gy=sign(gaze.y)*pow(abs(gaze.y),.65);
+        vec4 Rc=texture(real,u);
+        vec4 rowC=gx<0.?mix(Rc,texture(lookL,u),-gx):mix(Rc,texture(lookR,u),gx);
+        vec4 rowU=gx<0.?mix(texture(lookU,u),texture(lookUL,u),-gx)
+                        :mix(texture(lookU,u),texture(lookUR,u),gx);
+        vec4 rowD=gx<0.?mix(texture(lookD,u),texture(lookDL,u),-gx)
+                        :mix(texture(lookD,u),texture(lookDR,u),gx);
+        vec4 turned=gy<0.?mix(rowC,rowD,-gy):mix(rowC,rowU,gy);
+        float headMask=smoothstep(.52,.74,u.y);
         vec4 R=mix(Rc,turned,headMask);
         vec4 V=texture(venom,u);
         /* entrance dissolve: burning front expands from the face */
@@ -326,13 +327,13 @@ const venomState={burn:0,glow:1,ready:false};
     gl.bindBuffer(gl.ARRAY_BUFFER,buf);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-    const U={}; ['real','venom','trail','lookL','lookR','burn','glow','blink','time','gaze']
+    const U={}; ['real','venom','trail','lookL','lookR','lookU','lookD','lookUL','lookUR','lookDL','lookDR','burn','glow','blink','time','gaze']
       .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
     const MW=260,MH=362;
     const mask=document.createElement('canvas'); mask.width=MW; mask.height=MH;
     const mx=mask.getContext('2d'); mx.fillStyle='#000'; mx.fillRect(0,0,MW,MH);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-    [real,venom,mask,lookL,lookR].forEach((src,i)=>{
+    [real,venom,mask,lookL,lookR,lookU,lookD,lookUL,lookUR,lookDL,lookDR].forEach((src,i)=>{
       const t=gl.createTexture();
       gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D,t);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,i!==2);
@@ -343,7 +344,9 @@ const venomState={burn:0,glow:1,ready:false};
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
     });
     gl.uniform1i(U.real,0); gl.uniform1i(U.venom,1); gl.uniform1i(U.trail,2);
-    gl.uniform1i(U.lookL,3); gl.uniform1i(U.lookR,4);
+    gl.uniform1i(U.lookL,3); gl.uniform1i(U.lookR,4); gl.uniform1i(U.lookU,5);
+    gl.uniform1i(U.lookD,6); gl.uniform1i(U.lookUL,7); gl.uniform1i(U.lookUR,8);
+    gl.uniform1i(U.lookDL,9); gl.uniform1i(U.lookDR,10);
     let gaze={x:0,y:0}, gazeT={x:0,y:0}, blink=0, nextBlink=performance.now()+2400, blinkT=0;
     const t0=performance.now();
     function size(){
