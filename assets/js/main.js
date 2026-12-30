@@ -132,7 +132,7 @@ function burst(el,color){
 }
 
 const radioStations=[
-  {name:'إذاعة القرآن الكريم من القاهرة',urls:['https://quran.yousefheiba.com/api/radio','https://n0a.radiojar.com/0tpy1h0kxtzuv']},
+  {name:'إذاعة القرآن الكريم من القاهرة',urls:['https://qurango.net/radio/radio_cairo','https://backup.qurango.net/radio/radio_cairo','https://quran.yousefheiba.com/api/radio']},
   {name:'محمد صديق المنشاوي — مرتل',slug:'mohammed_siddiq_alminshawi'},
   {name:'محمد صديق المنشاوي — مجوّد',slug:'mohammed_siddiq_alminshawi_mojawwad'},
   {name:'محمود خليل الحصري',slug:'mahmoud_khalil_alhussary'},
