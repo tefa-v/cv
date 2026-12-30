@@ -395,7 +395,7 @@ const venomState={burn:0,glow:1,ready:false};
       g.addColorStop(1,'rgba(255,255,255,0)');
       mx.fillStyle=g; mx.fillRect(x-40,y-40,80,80);
     }
-    addEventListener('pointermove',e=>{
+    const onGazePointer=e=>{
       const r=fig.getBoundingClientRect();
       const faceCx=r.left+r.width*.505, faceCy=r.top+r.height*.185;
       const dx=e.clientX-faceCx, dy=e.clientY-faceCy;
@@ -409,7 +409,9 @@ const venomState={burn:0,glow:1,ready:false};
       const steps=Math.max(1,Math.ceil(Math.hypot(x-lx,y-ly)/10));
       for(let i=1;i<=steps;i++) dab(lx+(x-lx)*i/steps,ly+(y-ly)*i/steps);
       lx=x; ly=y; trailLeft=220;
-    },{passive:true});
+    };
+    addEventListener('pointermove',onGazePointer,{passive:true});
+    addEventListener('pointerdown',onGazePointer,{passive:true});
     fig.addEventListener('click',()=>{
       burst(fig,'#e60012');
       if(hasGsap&&!reduced&&venomState.burn>=1){
