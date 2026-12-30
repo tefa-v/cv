@@ -130,7 +130,62 @@ function burst(el,color){
     ],{duration:750+Math.random()*450,easing:'cubic-bezier(.17,.84,.44,1)'}).onfinish=()=>p.remove();
   }
 }
-$('#starBtn').addEventListener('click',e=>burst(e.currentTarget));
+
+const radioStations=[
+  {name:'إذاعة القرآن الكريم من القاهرة',urls:['https://quran.yousefheiba.com/api/radio','https://n0a.radiojar.com/0tpy1h0kxtzuv']},
+  {name:'محمد صديق المنشاوي — مرتل',slug:'mohammed_siddiq_alminshawi'},
+  {name:'محمد صديق المنشاوي — مجوّد',slug:'mohammed_siddiq_alminshawi_mojawwad'},
+  {name:'محمود خليل الحصري',slug:'mahmoud_khalil_alhussary'},
+  {name:'عبد الباسط عبد الصمد — مجوّد',slug:'abdulbasit_abdulsamad_mojawwad'},
+  {name:'ماهر المعيقلي',slug:'maher'},
+  {name:'مشاري راشد العفاسي',slug:'mishary_alafasi'},
+  {name:'ياسر الدوسري',slug:'yasser_aldosari'}
+];
+const radioAudio=$('#radioAudio'),disc=$('#disc'),tonearm=$('#tonearm'),
+  stationName=$('#stationName'),stationState=$('#stationState'),liveDot=$('#liveDot'),
+  radioPlay=$('#radioPlay'),stationChips=$('#stationChips');
+let stationIdx=0,urlIdx=0,radioOn=false;
+const stationUrls=st=>st.urls||['https://qurango.net/radio/'+st.slug,'https://backup.qurango.net/radio/'+st.slug];
+radioStations.forEach((st,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=st.name;
+  if(i===0)b.classList.add('active');
+  b.addEventListener('click',()=>{selectStation(i);startRadio();});
+  stationChips.appendChild(b);
+});
+function selectStation(i){
+  stationIdx=i;urlIdx=0;
+  stationName.textContent=radioStations[i].name;
+  [...stationChips.children].forEach((c,k)=>c.classList.toggle('active',k===i));
+}
+function setRadioUI(on,msg){
+  radioOn=on;
+  disc.classList.toggle('spinning',on);
+  tonearm.classList.toggle('on',on);
+  liveDot.classList.toggle('on',on);
+  radioPlay.textContent=on?'أوقف البث':'شغّل البث';
+  stationState.textContent=msg;
+}
+function startRadio(){
+  const urls=stationUrls(radioStations[stationIdx]);
+  radioAudio.src=urls[urlIdx];
+  stationState.textContent='بيتصل بالبث…';
+  radioAudio.play().then(()=>setRadioUI(true,'بث مباشر دلوقتي'))
+    .catch(()=>{ if(urlIdx<urls.length-1){urlIdx++;startRadio();}
+      else setRadioUI(false,'البث مش متاح دلوقتي، جرّب محطة تانية'); });
+}
+function stopRadio(){ radioAudio.pause(); radioAudio.removeAttribute('src'); radioAudio.load(); setRadioUI(false,'البث واقف'); }
+radioPlay.addEventListener('click',()=>radioOn?stopRadio():startRadio());
+radioAudio.addEventListener('error',()=>{
+  const urls=stationUrls(radioStations[stationIdx]);
+  if(radioOn&&urlIdx<urls.length-1){urlIdx++;startRadio();}
+});
+$('#radioVolume').addEventListener('input',e=>radioAudio.volume=e.target.value/100);
+radioAudio.volume=.85;
+$('#starBtn').addEventListener('click',e=>{
+  burst(e.currentTarget);
+  document.querySelector('#radio').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  if(!radioOn) setTimeout(startRadio,650);
+});
 
 if(finePointer && !reduced){
   document.body.classList.add('custom-cursor');

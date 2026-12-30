@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تيفاا — أنظمة ذكية تشتغل لوحدها | بوتات وأتمتة وذكاء اصطناعي</title>
+<title>Tefa El Soury</title>
 <meta name="description" content="البورتفوليو الشخصي لتيفاا — مصطفى عبدالرحمن، مهندس ذكاء اصطناعي ومبرمج أتمتة وأنظمة وبوتات تيليجرام. تيفا لحياة لطيفة.">
 <meta name="author" content="Mostafa Abdelrahman — Tefa">
 <meta name="theme-color" content="#e1e1e1">
@@ -11,7 +11,8 @@
 <meta property="og:title" content="تيفاا — مصطفى عبدالرحمن">
 <meta property="og:description" content="مهندس ذكاء اصطناعي وأتمتة. أحوّل الأفكار المعقدة إلى أنظمة ذكية تعمل فعلًا.">
 <meta property="og:url" content="https://tefa-v.github.io/cv/">
-<link rel="icon" href="logo.png">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mostafa Abdelrahman","alternateName":"Tefa","jobTitle":"AI Engineer & Automation Developer","url":"https://tefa-v.github.io/cv/","sameAs":["https://github.com/tefa-v","https://t.me/pxxss"],"email":"mustafa.aoof2022@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Benha","addressCountry":"EG"}}
 </script>
@@ -25,7 +26,7 @@
 <div class="cursor-ring" aria-hidden="true"><span></span></div>
 
 <header class="side-nav" aria-label="التنقل الرئيسي">
-  <a class="nav-logo" href="#home" aria-label="تيفاا — الرئيسية">ت</a>
+  <a class="nav-logo" href="#home" aria-label="Tefa El Soury — الرئيسية"><img src="assets/img/tefa-logo.webp" alt="Tefa"></a>
   <nav>
     <a href="#home" class="active">الرئيسية</a>
     <a href="#about">عني</a>
@@ -35,7 +36,7 @@
     <a href="#contact">تواصل</a>
   </nav>
   <div class="nav-tools">
-    <button class="round-btn star-btn" id="starBtn" aria-label="نجمة تيفاا" title="اضغط النجمة">
+    <button class="round-btn star-btn" id="starBtn" aria-label="إذاعة القرآن الكريم" title="شغّل الإذاعة">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.8 4.3 10.2 12 12-7.7 1.8-11.1 5.2-12 12-.9-6.8-4.3-10.2-12-12C7.7 10.2 11.1 6.8 12 0Z"/></svg>
     </button>
     <button class="round-btn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">
@@ -455,6 +456,31 @@
   </div>
 </section>
 
+<section class="section radio-section" id="radio">
+  <div class="section-head reveal">
+    <span class="kicker">نُور · بث مباشر</span>
+    <h2 class="split-title">أسطوانة <span>الإذاعة</span></h2>
+    <p>دوس النجمة في أي وقت، أو شغّل من هنا: إذاعة القرآن الكريم من القاهرة وتلاوات متواصلة بأصوات كبار القراء.</p>
+  </div>
+  <div class="radio-deck reveal">
+    <div class="disc-wrap">
+      <div class="disc" id="disc">
+        <div class="disc-label"><img src="assets/img/tefa-logo.webp" alt="Tefa"></div>
+        <div class="disc-hole"></div>
+      </div>
+      <div class="tonearm" id="tonearm"><i></i></div>
+    </div>
+    <div class="radio-controls">
+      <div class="now-playing"><span class="live-dot" id="liveDot"></span><strong id="stationName">إذاعة القرآن الكريم من القاهرة</strong><small id="stationState">جاهز للبث</small></div>
+      <div class="station-chips" id="stationChips"></div>
+      <div class="radio-row">
+        <button class="btn btn-primary" id="radioPlay" type="button">شغّل البث</button>
+        <label class="volume-wrap">الصوت <input type="range" id="radioVolume" min="0" max="100" value="85"></label>
+      </div>
+    </div>
+  </div>
+  <audio id="radioAudio" preload="none"></audio>
+</section>
 <section id="contact">
   <div class="section-head" data-reveal>
     <span class="section-index"><i></i> ٠٧ — تواصل</span>
