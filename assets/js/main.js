@@ -131,31 +131,46 @@ function burst(el,color){
   }
 }
 
+/* Radio — stations & stream routes identical to Noor (tefa-noor-quran-radio) */
 const radioStations=[
-  {name:'إذاعة القرآن الكريم من القاهرة',urls:['https://qurango.net/radio/radio_cairo','https://backup.qurango.net/radio/radio_cairo','https://quran.yousefheiba.com/api/radio']},
-  {name:'محمد صديق المنشاوي — مرتل',slug:'mohammed_siddiq_alminshawi'},
-  {name:'محمد صديق المنشاوي — مجوّد',slug:'mohammed_siddiq_alminshawi_mojawwad'},
-  {name:'محمود خليل الحصري',slug:'mahmoud_khalil_alhussary'},
-  {name:'عبد الباسط عبد الصمد — مجوّد',slug:'abdulbasit_abdulsamad_mojawwad'},
-  {name:'ماهر المعيقلي',slug:'maher'},
-  {name:'مشاري راشد العفاسي',slug:'mishary_alafasi'},
-  {name:'ياسر الدوسري',slug:'yasser_aldosari'}
+  {name:'إذاعة القرآن الكريم من القاهرة',sub:'البث المباشر · 98.2 FM',emblem:'ق',live:true,urls:['https://quran.yousefheiba.com/api/radio','https://n0a.radiojar.com/0tpy1h0kxtzuv']},
+  {name:'محمد صديق المنشاوي',sub:'مرتل · تلاوة متواصلة',emblem:'م',slug:'mohammed_siddiq_alminshawi'},
+  {name:'محمد صديق المنشاوي — مجوّد',sub:'مجوّد · تلاوة متواصلة',emblem:'م',slug:'mohammed_siddiq_alminshawi_mojawwad'},
+  {name:'محمود خليل الحصري',sub:'تلاوة متواصلة',emblem:'ح',slug:'mahmoud_khalil_alhussary'},
+  {name:'عبد الباسط عبد الصمد',sub:'مجوّد · تلاوة متواصلة',emblem:'ع',slug:'abdulbasit_abdulsamad_mojawwad'},
+  {name:'مصطفى إسماعيل',sub:'تلاوة متواصلة',emblem:'م',slug:'mustafa_ismail'},
+  {name:'محمود علي البنا',sub:'تلاوة متواصلة',emblem:'ب',slug:'mahmoud_ali__albanna'},
+  {name:'محمد الطبلاوي',sub:'تلاوة متواصلة',emblem:'ط',slug:'mohammad_altablaway'},
+  {name:'ماهر المعيقلي',sub:'تلاوة متواصلة',emblem:'م',slug:'maher'},
+  {name:'عبد الرحمن السديس',sub:'تلاوة متواصلة',emblem:'س',slug:'abdulrahman_alsudaes'},
+  {name:'سعود الشريم',sub:'تلاوة متواصلة',emblem:'ش',slug:'saud_alshuraim'},
+  {name:'ياسر الدوسري',sub:'تلاوة متواصلة',emblem:'د',slug:'yasser_aldosari'},
+  {name:'مشاري راشد العفاسي',sub:'تلاوة متواصلة',emblem:'ع',slug:'mishary_alafasi'},
+  {name:'ناصر القطامي',sub:'تلاوة متواصلة',emblem:'ق',slug:'nasser_alqatami'}
 ];
 const radioAudio=$('#radioAudio'),disc=$('#disc'),tonearm=$('#tonearm'),
   stationName=$('#stationName'),stationState=$('#stationState'),liveDot=$('#liveDot'),
-  radioPlay=$('#radioPlay'),stationChips=$('#stationChips');
-let stationIdx=0,urlIdx=0,radioOn=false;
+  radioPlay=$('#radioPlay'),stationList=$('#stationList');
+let stationIdx=0,urlIdx=0,radioOn=false,radioGen=0,stallTimer=null;
 const stationUrls=st=>st.urls||['https://qurango.net/radio/'+st.slug,'https://backup.qurango.net/radio/'+st.slug];
 radioStations.forEach((st,i)=>{
-  const b=document.createElement('button');b.type='button';b.textContent=st.name;
-  if(i===0)b.classList.add('active');
-  b.addEventListener('click',()=>{selectStation(i);startRadio();});
-  stationChips.appendChild(b);
+  const b=document.createElement('button');b.type='button';b.className='station-row'+(i===0?' active':'');
+  b.setAttribute('role','option');b.setAttribute('aria-selected',i===0?'true':'false');
+  b.innerHTML='<span class="station-emblem" aria-hidden="true">'+st.emblem+'</span>'+
+    '<span class="station-meta"><strong>'+st.name+'</strong><small>'+st.sub+'</small></span>'+
+    (st.live?'<span class="station-live">مباشر</span>':'')+
+    '<span class="station-eq" aria-hidden="true"><i></i><i></i><i></i></span>'+
+    '<span class="station-play" aria-hidden="true">▶</span>';
+  b.addEventListener('click',()=>{
+    if(i===stationIdx&&radioOn){stopRadio();return;}
+    selectStation(i);startRadio();
+  });
+  stationList.appendChild(b);
 });
 function selectStation(i){
   stationIdx=i;urlIdx=0;
   stationName.textContent=radioStations[i].name;
-  [...stationChips.children].forEach((c,k)=>c.classList.toggle('active',k===i));
+  [...stationList.children].forEach((c,k)=>{c.classList.toggle('active',k===i);c.setAttribute('aria-selected',k===i?'true':'false');});
 }
 function setRadioUI(on,msg){
   radioOn=on;
@@ -164,21 +179,41 @@ function setRadioUI(on,msg){
   liveDot.classList.toggle('on',on);
   radioPlay.textContent=on?'أوقف البث':'شغّل البث';
   stationState.textContent=msg;
+  [...stationList.children].forEach((c,k)=>c.classList.toggle('playing',on&&k===stationIdx));
 }
-function startRadio(){
+function tryRoute(gen){
+  if(gen!==radioGen)return;
   const urls=stationUrls(radioStations[stationIdx]);
+  if(urlIdx>=urls.length){setRadioUI(false,'البث مش متاح دلوقتي، جرّب محطة تانية');return;}
   radioAudio.src=urls[urlIdx];
   stationState.textContent='بيتصل بالبث…';
-  radioAudio.play().then(()=>setRadioUI(true,'بث مباشر دلوقتي'))
-    .catch(()=>{ if(urlIdx<urls.length-1){urlIdx++;startRadio();}
-      else setRadioUI(false,'البث مش متاح دلوقتي، جرّب محطة تانية'); });
+  clearTimeout(stallTimer);
+  stallTimer=setTimeout(()=>{ /* no first sound in 4s -> next route, like Noor */
+    if(gen===radioGen&&radioAudio.paused){urlIdx++;tryRoute(gen);}
+  },4000);
+  radioAudio.play().then(()=>{
+    if(gen!==radioGen)return;
+    clearTimeout(stallTimer);
+    setRadioUI(true,radioStations[stationIdx].live?'بث مباشر دلوقتي · 98.2 FM':'تلاوة متواصلة دلوقتي');
+  }).catch(()=>{
+    if(gen!==radioGen)return;
+    clearTimeout(stallTimer);urlIdx++;tryRoute(gen);
+  });
 }
-function stopRadio(){ radioAudio.pause(); radioAudio.removeAttribute('src'); radioAudio.load(); setRadioUI(false,'البث واقف'); }
+function startRadio(){
+  const gen=++radioGen;urlIdx=0;radioOn=true;
+  radioAudio.pause();
+  tryRoute(gen);
+}
+function stopRadio(){
+  radioGen++;clearTimeout(stallTimer);
+  radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();
+  setRadioUI(false,'البث واقف');
+}
 radioPlay.addEventListener('click',()=>radioOn?stopRadio():startRadio());
 document.querySelector('.disc-wrap').addEventListener('click',()=>radioOn?stopRadio():startRadio());
 radioAudio.addEventListener('error',()=>{
-  const urls=stationUrls(radioStations[stationIdx]);
-  if(radioOn&&urlIdx<urls.length-1){urlIdx++;startRadio();}
+  if(radioOn){clearTimeout(stallTimer);urlIdx++;tryRoute(radioGen);}
 });
 $('#radioVolume').addEventListener('input',e=>radioAudio.volume=e.target.value/100);
 radioAudio.volume=.85;
