@@ -444,7 +444,7 @@ body.dark .filter-bar button.active{background:#f4f1ea;color:#17181d}
 
 .radio-deck{display:flex;align-items:center;gap:clamp(24px,5vw,64px);flex-wrap:wrap;justify-content:center;
   padding:clamp(26px,4vw,48px);border-radius:36px;background:var(--card);box-shadow:var(--shadow-out-sm)}
-.disc-wrap{position:relative;width:min(340px,78vw);aspect-ratio:1}
+.disc-wrap{position:relative;width:min(340px,78vw);aspect-ratio:1;cursor:pointer}
 .disc{position:absolute;inset:0;border-radius:50%;background:#17181d;
   box-shadow:18px 24px 50px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.06)}
 .disc::before{content:"";position:absolute;inset:0;border-radius:50%;

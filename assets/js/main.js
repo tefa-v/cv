@@ -175,6 +175,7 @@ function startRadio(){
 }
 function stopRadio(){ radioAudio.pause(); radioAudio.removeAttribute('src'); radioAudio.load(); setRadioUI(false,'البث واقف'); }
 radioPlay.addEventListener('click',()=>radioOn?stopRadio():startRadio());
+document.querySelector('.disc-wrap').addEventListener('click',()=>radioOn?stopRadio():startRadio());
 radioAudio.addEventListener('error',()=>{
   const urls=stationUrls(radioStations[stationIdx]);
   if(radioOn&&urlIdx<urls.length-1){urlIdx++;startRadio();}
